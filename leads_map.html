@@ -138,30 +138,44 @@
             gap: 20px;
         }
 
-        /* Popup styling */
+        /* Popup styling — force dark theme over Leaflet defaults */
+        .leaflet-popup-content-wrapper,
+        .leaflet-popup-content-wrapper * {
+            color: #e2e8f0;
+        }
         .leaflet-popup-content-wrapper {
             background: #1e293b !important;
-            color: #e2e8f0 !important;
             border-radius: 10px !important;
             border: 1px solid #334155 !important;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.4) !important;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5) !important;
         }
-        .leaflet-popup-tip { background: #1e293b !important; }
+        .leaflet-popup-tip {
+            background: #1e293b !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+        .leaflet-popup-close-button {
+            color: #94a3b8 !important;
+            font-size: 20px !important;
+            padding: 6px 8px 0 0 !important;
+        }
+        .leaflet-popup-close-button:hover { color: #f1f5f9 !important; }
         .leaflet-popup-content { margin: 14px 16px !important; }
-        .popup-name { font-size: 1rem; font-weight: 700; color: #f8fafc; margin-bottom: 6px; }
-        .popup-meta { font-size: 0.82rem; color: #94a3b8; margin-bottom: 8px; }
-        .popup-issues { font-size: 0.78rem; color: #fbbf24; margin-bottom: 8px; line-height: 1.5; }
+        .leaflet-container a.leaflet-popup-close-button { color: #94a3b8; }
+        .popup-name { font-size: 1rem; font-weight: 700; color: #f8fafc !important; margin-bottom: 6px; }
+        .popup-meta { font-size: 0.82rem; color: #94a3b8 !important; margin-bottom: 8px; }
+        .popup-issues { font-size: 0.78rem; color: #fbbf24 !important; margin-bottom: 8px; line-height: 1.5; }
         .popup-link {
             display: inline-block;
             padding: 5px 14px;
             background: #3b82f6;
-            color: #fff;
+            color: #fff !important;
             border-radius: 5px;
             text-decoration: none;
             font-size: 0.78rem;
             font-weight: 600;
         }
-        .popup-link:hover { background: #2563eb; }
+        .popup-link:hover { background: #2563eb; color: #fff !important; }
         .popup-score-big {
             font-size: 1.8rem;
             font-weight: 800;
@@ -322,7 +336,7 @@ function createMarker(lead) {
             ${issues.length ? `<div class="popup-issues">${issueHtml}</div>` : ''}
             ${linkHtml}
         </div>
-    `, { maxWidth: 320 });
+    `, { maxWidth: 320, autoPanPadding: [40, 60] });
 
     return { marker, lat, lng };
 }
