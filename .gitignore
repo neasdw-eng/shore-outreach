@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+test_*.csv
+leads_scored.csv
+leads_clean.json

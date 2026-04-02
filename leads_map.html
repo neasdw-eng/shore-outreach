@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shore Leads Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            grid-template-rows: auto 1fr auto;
+        }
+
+        /* Header spans full width */
+        header {
+            grid-column: 1 / -1;
+            padding: 14px 20px;
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        header h1 { font-size: 1.15rem; color: #f8fafc; white-space: nowrap; }
+        .stat-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .badge-hot { background: #dc262625; color: #f87171; }
+        .badge-warm { background: #f59e0b20; color: #fbbf24; }
+        .badge-total { background: #3b82f620; color: #60a5fa; }
+
+        /* Filters */
+        .filters {
+            grid-column: 1 / -1;
+            padding: 10px 20px;
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .filters label { font-size: 0.78rem; color: #94a3b8; }
+        .filters select, .filters input {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #e2e8f0;
+            font-size: 0.82rem;
+        }
+        .filters input[type="range"] { width: 120px; accent-color: #3b82f6; }
+        .range-val { font-size: 0.78rem; color: #60a5fa; font-weight: 600; min-width: 28px; }
+
+        /* Sidebar list */
+        .sidebar {
+            overflow-y: auto;
+            border-right: 1px solid #334155;
+            background: #0f172a;
+        }
+        .lead-card {
+            padding: 14px 16px;
+            border-bottom: 1px solid #1e293b;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .lead-card:hover, .lead-card.active { background: #1e293b; }
+        .lead-card .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+        .lead-card .name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 260px;
+        }
+        .lead-card .score {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        .score-hot { background: #dc262630; color: #f87171; }
+        .score-warm { background: #f59e0b25; color: #fbbf24; }
+        .score-cool { background: #334155; color: #94a3b8; }
+        .lead-card .meta {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+        .lead-card .tags {
+            display: flex;
+            gap: 4px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            font-size: 0.68rem;
+            padding: 2px 7px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+        .tag-bad { background: #dc262618; color: #f87171; }
+        .tag-ok { background: #22c55e18; color: #4ade80; }
+
+        /* Map */
+        #map {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+        }
+
+        /* Footer */
+        footer {
+            grid-column: 1 / -1;
+            padding: 8px 20px;
+            background: #1e293b;
+            border-top: 1px solid #334155;
+            font-size: 0.75rem;
+            color: #64748b;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Popup styling */
+        .leaflet-popup-content-wrapper {
+            background: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-radius: 10px !important;
+            border: 1px solid #334155 !important;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4) !important;
+        }
+        .leaflet-popup-tip { background: #1e293b !important; }
+        .leaflet-popup-content { margin: 14px 16px !important; }
+        .popup-name { font-size: 1rem; font-weight: 700; color: #f8fafc; margin-bottom: 6px; }
+        .popup-meta { font-size: 0.82rem; color: #94a3b8; margin-bottom: 8px; }
+        .popup-issues { font-size: 0.78rem; color: #fbbf24; margin-bottom: 8px; line-height: 1.5; }
+        .popup-link {
+            display: inline-block;
+            padding: 5px 14px;
+            background: #3b82f6;
+            color: #fff;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .popup-link:hover { background: #2563eb; }
+        .popup-score-big {
+            font-size: 1.8rem;
+            font-weight: 800;
+            float: right;
+            margin-left: 12px;
+        }
+        .popup-signals {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .popup-signals .tag { font-size: 0.72rem; }
+
+        /* Count in sidebar */
+        .list-count {
+            padding: 10px 16px;
+            font-size: 0.78rem;
+            color: #64748b;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            background: #0f172a;
+            z-index: 1;
+        }
+
+        @media (max-width: 800px) {
+            body { grid-template-columns: 1fr; grid-template-rows: auto auto 50vh 1fr auto; }
+            .sidebar { max-height: 40vh; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Shore Leads</h1>
+    <span class="stat-badge badge-hot" id="stat-hot">0 hot</span>
+    <span class="stat-badge badge-warm" id="stat-warm">0 warm</span>
+    <span class="stat-badge badge-total" id="stat-total">0 total</span>
+</header>
+
+<div class="filters">
+    <label>Town:</label>
+    <select id="filter-town"><option value="">All Towns</option></select>
+    <label>Category:</label>
+    <select id="filter-cat"><option value="">All Categories</option></select>
+    <label>Min Score:</label>
+    <input type="range" id="filter-score" min="0" max="100" value="50">
+    <span class="range-val" id="score-val">50</span>
+    <label>Issues:</label>
+    <select id="filter-issue">
+        <option value="">Any</option>
+        <option value="no-mobile">Not Mobile-Friendly</option>
+        <option value="no-ssl">No SSL</option>
+        <option value="no-booking">No Booking</option>
+        <option value="no-social">Weak Social</option>
+        <option value="outdated">Outdated HTML</option>
+        <option value="no-seo">Missing SEO</option>
+    </select>
+</div>
+
+<div class="sidebar" id="sidebar"></div>
+<div id="map"></div>
+
+<footer>
+    <span>Data: DuckDuckGo search + website analysis</span>
+    <span>Scoring: SSL, mobile, booking, social, SEO, tech stack</span>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// Town center coordinates
+const TOWN_COORDS = {
+    "Ocean City NJ":     [39.2776, -74.5746],
+    "Sea Isle City NJ":  [39.1535, -74.6929],
+    "Avalon NJ":         [39.1012, -74.7178],
+    "Stone Harbor NJ":   [39.0528, -74.7582],
+    "Strathmere NJ":     [39.1944, -74.6556],
+    "Upper Township NJ": [39.2098, -74.7248],
+    "Somers Point NJ":   [39.3174, -74.5944],
+    "Margate City NJ":   [39.3278, -74.5064],
+};
+
+// Deterministic scatter so same business always in same spot
+function scatter(lat, lng, seed) {
+    let h = 0;
+    for (let i = 0; i < seed.length; i++) { h = ((h << 5) - h) + seed.charCodeAt(i); h |= 0; }
+    const dlat = ((h & 0xFF) / 255 - 0.5) * 0.025;
+    const dlng = (((h >> 8) & 0xFF) / 255 - 0.5) * 0.03;
+    return [lat + dlat, lng + dlng];
+}
+
+let allLeads = [];
+let markers = {};
+let map, markerGroup;
+let activeCard = null;
+
+// Init map
+map = L.map('map', { zoomControl: true }).setView([39.19, -74.65], 11);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OSM &copy; CARTO',
+    maxZoom: 18,
+}).addTo(map);
+
+markerGroup = L.layerGroup().addTo(map);
+
+function scoreColor(s) {
+    if (s >= 70) return '#f87171';
+    if (s >= 55) return '#fbbf24';
+    return '#64748b';
+}
+
+function scoreClass(s) {
+    if (s >= 70) return 'score-hot';
+    if (s >= 55) return 'score-warm';
+    return 'score-cool';
+}
+
+function createMarker(lead) {
+    const town = lead.town;
+    const base = TOWN_COORDS[town] || [39.19, -74.65];
+    const [lat, lng] = scatter(base[0], base[1], lead.name + lead.category);
+    const score = parseInt(lead.opportunity_score);
+    const color = scoreColor(score);
+    const size = score >= 70 ? 12 : score >= 55 ? 9 : 6;
+
+    const icon = L.divIcon({
+        className: '',
+        html: `<div style="width:${size}px;height:${size}px;background:${color};border-radius:50%;border:2px solid ${color}44;box-shadow:0 0 ${size}px ${color}66;"></div>`,
+        iconSize: [size, size],
+        iconAnchor: [size/2, size/2],
+    });
+
+    const marker = L.marker([lat, lng], { icon }).addTo(markerGroup);
+
+    // Popup
+    const issues = (lead.notes || '').split(' | ').filter(Boolean);
+    const issueHtml = issues.map(i => `<div>- ${i}</div>`).join('');
+    const signals = [];
+    if (lead.has_ssl === 'False' && lead.has_website === 'True') signals.push(['No SSL', 'tag-bad']);
+    if (lead.mobile_friendly === 'False' && lead.has_website === 'True') signals.push(['Not Mobile', 'tag-bad']);
+    if (lead.has_booking === 'False') signals.push(['No Booking', 'tag-bad']);
+    if (lead.has_ssl === 'True') signals.push(['SSL', 'tag-ok']);
+    if (lead.mobile_friendly === 'True') signals.push(['Mobile', 'tag-ok']);
+    if (lead.has_booking === 'True') signals.push(['Booking', 'tag-ok']);
+    if (lead.modern_stack === 'True') signals.push(['Modern', 'tag-ok']);
+
+    const signalsHtml = signals.map(([t, c]) => `<span class="tag ${c}">${t}</span>`).join('');
+    const website = lead.website || '';
+    const linkHtml = website ? `<a class="popup-link" href="${website}" target="_blank">Visit Site</a>` : '<span style="color:#f87171;font-size:0.82rem;font-weight:600;">NO WEBSITE</span>';
+
+    marker.bindPopup(`
+        <div>
+            <span class="popup-score-big" style="color:${color}">${score}</span>
+            <div class="popup-name">${lead.name}</div>
+            <div class="popup-meta">${lead.town} &middot; ${lead.category}</div>
+            <div class="popup-signals">${signalsHtml}</div>
+            ${issues.length ? `<div class="popup-issues">${issueHtml}</div>` : ''}
+            ${linkHtml}
+        </div>
+    `, { maxWidth: 320 });
+
+    return { marker, lat, lng };
+}
+
+function renderList(leads) {
+    const sidebar = document.getElementById('sidebar');
+    const filtered = leads;
+
+    sidebar.innerHTML = `<div class="list-count">${filtered.length} leads</div>` +
+        filtered.map((lead, i) => {
+            const score = parseInt(lead.opportunity_score);
+            const signals = [];
+            if (lead.has_website === 'False') signals.push(['No Site', 'tag-bad']);
+            if (lead.has_ssl === 'False' && lead.has_website === 'True') signals.push(['No SSL', 'tag-bad']);
+            if (lead.mobile_friendly === 'False' && lead.has_website === 'True') signals.push(['!Mobile', 'tag-bad']);
+            if (lead.has_booking === 'False') signals.push(['!Book', 'tag-bad']);
+            if (lead.modern_stack === 'False' && lead.has_website === 'True') signals.push(['Old', 'tag-bad']);
+            if (lead.has_ssl === 'True') signals.push(['SSL', 'tag-ok']);
+            if (lead.mobile_friendly === 'True') signals.push(['Mobile', 'tag-ok']);
+
+            return `<div class="lead-card" data-idx="${i}" onclick="focusLead(${i})">
+                <div class="top-row">
+                    <span class="name">${lead.name}</span>
+                    <span class="score ${scoreClass(score)}">${score}</span>
+                </div>
+                <div class="meta">${lead.town} &middot; ${lead.category}</div>
+                <div class="tags">${signals.map(([t,c]) => `<span class="tag ${c}">${t}</span>`).join('')}</div>
+            </div>`;
+        }).join('');
+}
+
+function applyFilters() {
+    const town = document.getElementById('filter-town').value;
+    const cat = document.getElementById('filter-cat').value;
+    const minScore = parseInt(document.getElementById('filter-score').value);
+    const issue = document.getElementById('filter-issue').value;
+    document.getElementById('score-val').textContent = minScore;
+
+    const filtered = allLeads.filter(l => {
+        if (town && l.town !== town) return false;
+        if (cat && l.category !== cat) return false;
+        if (parseInt(l.opportunity_score) < minScore) return false;
+        if (issue === 'no-mobile' && l.mobile_friendly !== 'False') return false;
+        if (issue === 'no-ssl' && l.has_ssl !== 'False') return false;
+        if (issue === 'no-booking' && l.has_booking !== 'False') return false;
+        if (issue === 'no-social' && !l.notes.includes('Weak social')) return false;
+        if (issue === 'outdated' && !l.notes.includes('outdated')) return false;
+        if (issue === 'no-seo' && !l.notes.includes('meta description')) return false;
+        return true;
+    });
+
+    // Update stats
+    document.getElementById('stat-hot').textContent = filtered.filter(l => parseInt(l.opportunity_score) >= 70).length + ' hot';
+    document.getElementById('stat-warm').textContent = filtered.filter(l => parseInt(l.opportunity_score) >= 55 && parseInt(l.opportunity_score) < 70).length + ' warm';
+    document.getElementById('stat-total').textContent = filtered.length + ' total';
+
+    // Update markers
+    markerGroup.clearLayers();
+    markers = {};
+    filtered.forEach((lead, i) => {
+        markers[i] = createMarker(lead);
+    });
+
+    renderList(filtered);
+    window._filteredLeads = filtered;
+}
+
+function focusLead(idx) {
+    const m = markers[idx];
+    if (!m) return;
+    map.setView([m.lat, m.lng], 14);
+    m.marker.openPopup();
+
+    // Highlight card
+    document.querySelectorAll('.lead-card').forEach(c => c.classList.remove('active'));
+    const card = document.querySelector(`.lead-card[data-idx="${idx}"]`);
+    if (card) {
+        card.classList.add('active');
+        card.scrollIntoView({ block: 'nearest' });
+    }
+}
+
+// Load data
+fetch('leads_clean.json')
+    .then(r => r.json())
+    .then(data => {
+        allLeads = data.sort((a, b) => parseInt(b.opportunity_score) - parseInt(a.opportunity_score));
+
+        // Populate filter dropdowns
+        const towns = [...new Set(data.map(d => d.town))].sort();
+        const cats = [...new Set(data.map(d => d.category))].sort();
+        const townSel = document.getElementById('filter-town');
+        const catSel = document.getElementById('filter-cat');
+        towns.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; townSel.appendChild(o); });
+        cats.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; catSel.appendChild(o); });
+
+        // Wire up filters
+        ['filter-town', 'filter-cat', 'filter-score', 'filter-issue'].forEach(id => {
+            document.getElementById(id).addEventListener('input', applyFilters);
+        });
+
+        applyFilters();
+    });
+</script>
+</body>
+</html>

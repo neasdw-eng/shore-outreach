@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shore Outreach — Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        /* Top nav */
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 24px;
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+            overflow-x: auto;
+        }
+        nav .brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #f8fafc;
+            margin-right: 16px;
+            white-space: nowrap;
+        }
+        nav button {
+            padding: 8px 18px;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            background: transparent;
+            color: #94a3b8;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+        nav button:hover { background: #334155; color: #e2e8f0; }
+        nav button.active {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            color: #fff;
+        }
+
+        /* Panels */
+        .panel { display: none; padding: 24px; }
+        .panel.active { display: block; }
+
+        /* Landing page preview */
+        .preview-frame {
+            width: 100%;
+            height: calc(100vh - 120px);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        /* Email templates */
+        .email-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+            gap: 20px;
+        }
+        .email-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .email-card .card-head {
+            padding: 14px 18px;
+            background: #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .email-card .card-head h3 { font-size: 0.95rem; color: #f1f5f9; }
+        .email-card .card-head .tag {
+            font-size: 0.72rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .tag-no-site { background: #dc262620; color: #f87171; }
+        .tag-no-booking { background: #f59e0b20; color: #fbbf24; }
+        .tag-reviews { background: #8b5cf620; color: #a78bfa; }
+        .tag-outdated { background: #06b6d420; color: #22d3ee; }
+        .tag-general { background: #10b98120; color: #34d399; }
+        .tag-followup { background: #64748b30; color: #94a3b8; }
+        .email-card .subject {
+            padding: 12px 18px 4px;
+            font-size: 0.82rem;
+            color: #94a3b8;
+        }
+        .email-card .subject span { color: #e2e8f0; font-weight: 500; }
+        .email-card .body {
+            padding: 8px 18px 18px;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            color: #cbd5e1;
+            white-space: pre-wrap;
+        }
+        .email-card .body .placeholder {
+            background: #3b82f620;
+            color: #60a5fa;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 0.82rem;
+        }
+
+        /* Crawler view */
+        .crawler-header {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .crawler-header h2 { font-size: 1.3rem; color: #f1f5f9; }
+        .stat-pill {
+            padding: 6px 14px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            color: #94a3b8;
+        }
+        .stat-pill span { color: #f8fafc; font-weight: 600; }
+        pre.code-block {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            font-size: 0.82rem;
+            line-height: 1.7;
+            color: #e2e8f0;
+            font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace;
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+        pre.code-block .kw { color: #c084fc; }
+        pre.code-block .str { color: #86efac; }
+        pre.code-block .cm { color: #64748b; }
+        pre.code-block .fn { color: #60a5fa; }
+        pre.code-block .num { color: #fbbf24; }
+
+        /* Tips section */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .tip-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 18px;
+        }
+        .tip-card .tip-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px; height: 28px;
+            background: #3b82f620;
+            color: #60a5fa;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+        }
+        .tip-card h4 { font-size: 0.92rem; color: #f1f5f9; margin-bottom: 4px; }
+        .tip-card p { font-size: 0.84rem; color: #94a3b8; line-height: 1.5; }
+
+        /* Status bar */
+        .status-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 10px 24px;
+            background: #1e293b;
+            border-top: 1px solid #334155;
+            display: flex;
+            gap: 24px;
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+        .status-bar .dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+        .dot-green { background: #22c55e; }
+        .dot-yellow { background: #eab308; }
+        .dot-red { background: #ef4444; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <span class="brand">Shore Outreach</span>
+    <button class="active" onclick="show('landing')">Landing Page</button>
+    <button onclick="show('emails')">Email Templates</button>
+    <button onclick="show('crawler')">Lead Crawler</button>
+    <button onclick="show('tips')">Sending Tips</button>
+</nav>
+
+<!-- Landing Page Preview -->
+<div id="panel-landing" class="panel active">
+    <iframe class="preview-frame" src="landing_page.html"></iframe>
+</div>
+
+<!-- Email Templates -->
+<div id="panel-emails" class="panel">
+    <div class="email-grid">
+        <div class="email-card">
+            <div class="card-head">
+                <h3>No Website / Bad Website</h3>
+                <span class="tag tag-no-site">No Site</span>
+            </div>
+            <div class="subject">Subject: <span>Quick thought about <span class="placeholder">[Business Name]</span>'s online presence</span></div>
+            <div class="body">Hi <span class="placeholder">[Name]</span>,
+
+I'm Nick — a software engineer from Ocean City. I was looking up <span class="placeholder">[Business Name]</span> recently and noticed <span class="placeholder">[you don't have a website yet / your site could use a refresh]</span>. With how many visitors search online before heading to the shore, that's leaving real money on the table.
+
+I specialize in building fast, mobile-friendly sites and tools for shore businesses — things like online booking, menus, and scheduling. I've worked at Meta and know how to build things that actually work well on phones (which is where 80%+ of your customers are searching from).
+
+Would you be open to a quick 15-minute call? No pressure, no pitch deck — just want to learn what your biggest headaches are and see if I can help.
+
+Best,
+Nick</div>
+        </div>
+
+        <div class="email-card">
+            <div class="card-head">
+                <h3>No Booking System</h3>
+                <span class="tag tag-no-booking">No Booking</span>
+            </div>
+            <div class="subject">Subject: <span>Idea to cut down on phone calls at <span class="placeholder">[Business Name]</span></span></div>
+            <div class="body">Hi <span class="placeholder">[Name]</span>,
+
+I'm Nick, a software engineer originally from Ocean City. I came across <span class="placeholder">[Business Name]</span> and noticed you don't have online booking set up. I'm guessing that means a lot of phone calls and back-and-forth during peak season?
+
+I build custom booking and scheduling tools for shore-area businesses — way cheaper than the monthly SaaS subscriptions, and tailored to how you actually run things. I've worked at Meta so I know how to build things that are reliable and easy to use.
+
+Happy to hop on a quick call to learn more about your setup. If it's not a fit, no worries at all.
+
+Cheers,
+Nick</div>
+        </div>
+
+        <div class="email-card">
+            <div class="card-head">
+                <h3>Review Pain Points</h3>
+                <span class="tag tag-reviews">Reviews</span>
+            </div>
+            <div class="subject">Subject: <span>Noticed something in <span class="placeholder">[Business Name]</span>'s reviews</span></div>
+            <div class="body">Hi <span class="placeholder">[Name]</span>,
+
+I'm Nick — a software engineer from the Ocean City area. I was reading through <span class="placeholder">[Business Name]</span>'s reviews (you've got a great reputation by the way) and noticed a few customers mentioning <span class="placeholder">[specific pain point: long waits / booking confusion / hard to reach / etc.]</span>.
+
+That kind of thing is usually a systems problem, not a people problem. I build custom software for shore businesses — things like <span class="placeholder">[relevant solution: automated waitlists / online booking / text notification systems]</span> that solve exactly this.
+
+Would love to chat for 15 minutes and see if there's something simple I could build to help. I keep my prices fair since I'm from the area and want to see local businesses thrive.
+
+Best,
+Nick</div>
+        </div>
+
+        <div class="email-card">
+            <div class="card-head">
+                <h3>Outdated Tech Stack</h3>
+                <span class="tag tag-outdated">Outdated</span>
+            </div>
+            <div class="subject">Subject: <span>Your website on mobile</span></div>
+            <div class="body">Hi <span class="placeholder">[Name]</span>,
+
+I'm Nick, a software engineer from Ocean City. I pulled up <span class="placeholder">[Business Name]</span>'s website on my phone recently and noticed it's not quite optimized for mobile. Given that most of your summer customers are searching on their phones while making plans, a mobile-friendly site could be a real difference-maker.
+
+I do website rebuilds and custom software for shore businesses. My background is at Meta, so I build things that are fast, work on every device, and look professional. I can usually turn around a modern site in 1-2 weeks.
+
+Mind if I send over a quick mockup of what a refreshed <span class="placeholder">[Business Name]</span> site could look like? No cost or obligation — just want to show you what's possible.
+
+Thanks,
+Nick</div>
+        </div>
+
+        <div class="email-card">
+            <div class="card-head">
+                <h3>General Intro / Chamber</h3>
+                <span class="tag tag-general">General</span>
+            </div>
+            <div class="subject">Subject: <span>Local software engineer — available for shore businesses</span></div>
+            <div class="body">Hi <span class="placeholder">[Name]</span>,
+
+I'm Nick — I grew up in Ocean City and I'm a software engineer (currently at Meta). I'm starting to take on freelance projects for local shore businesses and wanted to introduce myself.
+
+A lot of businesses in the area are paying too much for tools that don't quite fit, or doing things manually that could be automated. I build:
+
+- Custom websites and booking systems
+- Internal tools and dashboards
+- Automations that save hours of manual work each week
+- Mobile-friendly rebuilds of existing sites
+
+I keep pricing straightforward and I'm always happy to have a no-pressure conversation first. If you know of any businesses that could use some tech help, I'd love an introduction.
+
+Thanks for everything you do for the OC business community.
+
+Best,
+Nick</div>
+        </div>
+
+        <div class="email-card">
+            <div class="card-head">
+                <h3>Follow-Up</h3>
+                <span class="tag tag-followup">Follow-up</span>
+            </div>
+            <div class="subject">Subject: <span>Re: <span class="placeholder">[Original Subject]</span></span></div>
+            <div class="body">Hi <span class="placeholder">[Name]</span>,
+
+Just bumping this to the top of your inbox. I know summer prep is hectic.
+
+If now's not the right time, no worries — happy to reconnect whenever it makes sense. And if you'd rather just see what I can do, I'm happy to put together a quick free mockup or prototype for <span class="placeholder">[Business Name]</span>.
+
+Cheers,
+Nick</div>
+        </div>
+    </div>
+</div>
+
+<!-- Crawler -->
+<div id="panel-crawler" class="panel">
+    <div class="crawler-header">
+        <h2>shore_lead_crawler.py</h2>
+        <span class="stat-pill"><span>8</span> default towns</span>
+        <span class="stat-pill"><span>17</span> business categories</span>
+        <span class="stat-pill"><span>25</span> pain keywords</span>
+    </div>
+    <pre class="code-block" id="crawler-code">Loading...</pre>
+</div>
+
+<!-- Tips -->
+<div id="panel-tips" class="panel">
+    <h2 style="font-size:1.3rem;color:#f1f5f9;margin-bottom:4px;">Sending Tips</h2>
+    <p style="color:#94a3b8;font-size:0.88rem;margin-bottom:16px;">Best practices from the outreach playbook</p>
+    <div class="tips-grid">
+        <div class="tip-card">
+            <div class="tip-num">1</div>
+            <h4>Personalize heavily</h4>
+            <p>Mention something specific about their business. Generic emails get deleted.</p>
+        </div>
+        <div class="tip-card">
+            <div class="tip-num">2</div>
+            <h4>Send Tue–Thu mornings</h4>
+            <p>Best open rates for small businesses. Avoid Monday chaos and Friday wind-down.</p>
+        </div>
+        <div class="tip-card">
+            <div class="tip-num">3</div>
+            <h4>Find the owner's name</h4>
+            <p>"Hi [Name]" beats "Hi there" by a mile. Check LinkedIn, their website, or Google.</p>
+        </div>
+        <div class="tip-card">
+            <div class="tip-num">4</div>
+            <h4>No attachments first email</h4>
+            <p>Attachments trigger spam filters. Save the one-pager for the follow-up or reply.</p>
+        </div>
+        <div class="tip-card">
+            <div class="tip-num">5</div>
+            <h4>Track in a spreadsheet</h4>
+            <p>Pair with the crawler's CSV output. Log sent date, response, follow-up status.</p>
+        </div>
+        <div class="tip-card">
+            <div class="tip-num">6</div>
+            <h4>Follow up once, max twice</h4>
+            <p>Then move on. Persistence is good, pestering is not.</p>
+        </div>
+        <div class="tip-card">
+            <div class="tip-num">7</div>
+            <h4>Lead with the local angle</h4>
+            <p>"From Ocean City" is your trust signal. It's what separates you from random agencies.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Status bar -->
+<div class="status-bar">
+    <span><span class="dot dot-green"></span>Landing page ready</span>
+    <span><span class="dot dot-green"></span>5 email templates + follow-up</span>
+    <span><span class="dot dot-yellow"></span>Crawler needs API key</span>
+    <span><span class="dot dot-green"></span>PDF one-pager ready</span>
+</div>
+
+<script>
+function show(panel) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + panel).classList.add('active');
+    event.target.classList.add('active');
+}
+
+// Load crawler source with syntax highlighting
+fetch('shore_lead_crawler.py')
+    .then(r => r.text())
+    .then(code => {
+        const el = document.getElementById('crawler-code');
+        const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        const KW = /^(def|class|import|from|return|if|else|elif|for|in|while|not|and|or|try|except|with|as|True|False|None|break|continue)$/;
+        const lines = code.split('\n');
+        let inDocstring = false;
+        const out = lines.map(raw => {
+            const line = esc(raw);
+            // Track triple-quote docstrings
+            const tripleCount = (raw.match(/"""/g) || []).length;
+            if (inDocstring) {
+                if (tripleCount >= 1) inDocstring = false;
+                return '<span class="cm">' + line + '</span>';
+            }
+            if (tripleCount === 1) {
+                inDocstring = true;
+                return '<span class="cm">' + line + '</span>';
+            }
+            if (tripleCount >= 2) {
+                return '<span class="cm">' + line + '</span>';
+            }
+            // Comment lines
+            const trimmed = raw.trimStart();
+            if (trimmed.startsWith('#')) {
+                return '<span class="cm">' + line + '</span>';
+            }
+            // Inline: highlight comments at end, keywords, strings, numbers
+            return line
+                .replace(/(#.*)$/, '<span class="cm">$1</span>')
+                .replace(/"([^"]*)"/g, '"<span class="str">$1</span>"')
+                .replace(/'([^']*)'/g, '\'<span class="str">$1</span>\'')
+                .replace(/\b(\w+)\b/g, (m) => KW.test(m) ? '<span class="kw">' + m + '</span>' : m)
+                .replace(/\b(\d+\.?\d*)\b/g, '<span class="num">$1</span>');
+        });
+        el.innerHTML = out.join('\n');
+    });
+</script>
+
+</body>
+</html>
