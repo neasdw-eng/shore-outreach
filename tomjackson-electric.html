@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tom Jackson & Sons Electrical Service — Ocean City, NJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --charcoal: #1a1a2e;
+  --charcoal-light: #252547;
+  --white: #ffffff;
+  --yellow: #fbbf24;
+  --yellow-dark: #d97706;
+  --blue: #3b82f6;
+  --text-light: #94a3b8;
+  --bg-light: #f8fafc;
+}
+body { font-family: 'Inter', sans-serif; color: var(--charcoal); background: var(--white); overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+
+.preview-banner {
+  background: linear-gradient(90deg, var(--charcoal), var(--charcoal-light));
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--yellow);
+  letter-spacing: 0.5px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 5%;
+  background: rgba(26,26,46,0.98);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 37px;
+  z-index: 999;
+}
+.nav-logo { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; color: white; }
+.nav-logo span { color: var(--yellow); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.7); transition: color 0.3s; }
+.nav-links a:hover { color: var(--yellow); }
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.nav-phone { color: var(--yellow); font-weight: 700; font-size: 15px; }
+.nav-cta {
+  background: var(--yellow);
+  color: var(--charcoal);
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+.nav-cta:hover { background: var(--yellow-dark); transform: translateY(-1px); }
+.mobile-menu { display: none; cursor: pointer; font-size: 26px; color: white; }
+
+/* Hero */
+.hero {
+  min-height: 95vh;
+  display: flex;
+  align-items: center;
+  background: var(--charcoal);
+  position: relative;
+  overflow: hidden;
+  padding: 80px 5%;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(251,191,36,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(59,130,246,0.06) 0%, transparent 50%);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(251,191,36,0.1);
+  border: 1px solid rgba(251,191,36,0.2);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--yellow);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(36px, 5vw, 54px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: white;
+  margin-bottom: 20px;
+}
+.hero h1 span { color: var(--yellow); }
+.hero p { font-size: 18px; color: var(--text-light); line-height: 1.7; margin-bottom: 32px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-yellow {
+  background: var(--yellow);
+  color: var(--charcoal);
+  padding: 16px 32px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 15px;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-yellow:hover { background: var(--yellow-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(251,191,36,0.3); }
+.btn-outline {
+  background: transparent;
+  color: white;
+  padding: 16px 32px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  border: 2px solid rgba(255,255,255,0.2);
+  transition: all 0.3s;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.hero-stat-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: all 0.4s;
+}
+.hero-stat-card:hover { background: rgba(251,191,36,0.06); border-color: rgba(251,191,36,0.2); }
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(251,191,36,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+.stat-text h3 { color: white; font-size: 20px; font-weight: 800; }
+.stat-text p { color: var(--text-light); font-size: 14px; margin-top: 2px; }
+
+/* Sections */
+section { padding: 80px 5%; }
+.section-dark { background: var(--charcoal); color: white; }
+.section-light { background: var(--bg-light); }
+.section-title { text-align: center; margin-bottom: 50px; }
+.section-title h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.section-title p { color: var(--text-light); font-size: 16px; max-width: 500px; margin: 0 auto; }
+.accent-line { width: 50px; height: 3px; background: var(--yellow); margin: 14px auto 0; border-radius: 2px; }
+
+/* Services */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.svc-card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px 28px;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.svc-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--yellow), var(--blue));
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.svc-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+.svc-card:hover::before { transform: scaleX(1); }
+.svc-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(251,191,36,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+.svc-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.svc-card p { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+
+/* Why Choose Us */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.why-card {
+  text-align: center;
+  padding: 32px 24px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  transition: all 0.4s;
+}
+.why-card:hover { background: rgba(251,191,36,0.06); border-color: rgba(251,191,36,0.2); transform: translateY(-4px); }
+.why-icon { font-size: 40px; margin-bottom: 16px; }
+.why-card h3 { font-size: 16px; font-weight: 700; color: white; margin-bottom: 8px; }
+.why-card p { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+
+/* Form */
+.estimate-form {
+  max-width: 700px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { font-size: 13px; font-weight: 600; color: var(--charcoal); margin-bottom: 6px; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.1);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s;
+  background: var(--bg-light);
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--blue); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-submit { grid-column: 1 / -1; text-align: center; margin-top: 8px; }
+.form-submit button {
+  background: var(--yellow);
+  color: var(--charcoal);
+  padding: 16px 48px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.form-submit button:hover { background: var(--yellow-dark); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(251,191,36,0.3); }
+
+/* Service Area */
+.area-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.area-pill {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.8);
+  transition: all 0.3s;
+}
+.area-pill:hover { background: rgba(251,191,36,0.1); border-color: rgba(251,191,36,0.3); color: var(--yellow); }
+
+/* Testimonials */
+.test-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.test-card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.test-stars { color: var(--yellow); font-size: 18px; margin-bottom: 16px; letter-spacing: 2px; }
+.test-card p { font-size: 15px; color: var(--text-light); line-height: 1.7; font-style: italic; margin-bottom: 16px; }
+.test-author { font-size: 14px; font-weight: 700; color: var(--charcoal); }
+
+/* Footer */
+footer {
+  background: var(--charcoal);
+  padding: 60px 5% 30px;
+  color: white;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto 40px;
+}
+.footer-brand h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 12px; }
+.footer-brand h3 span { color: var(--yellow); }
+.footer-brand p { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+.footer-col h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: var(--yellow); margin-bottom: 16px; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a { font-size: 14px; color: var(--text-light); transition: color 0.3s; }
+.footer-col a:hover { color: white; }
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+}
+.footer-license { margin-top: 8px; font-size: 12px; color: rgba(255,255,255,0.2); }
+
+@media (max-width: 768px) {
+  .nav-links, .nav-right { display: none; }
+  .mobile-menu { display: block; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .form-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  section { padding: 60px 5%; }
+}
+</style>
+</head>
+<body>
+
+<div class="preview-banner">Preview mockup — designed for Tom Jackson & Sons Electrical Service by Nick Eisele</div>
+
+<nav>
+  <div class="nav-logo">TOM JACKSON <span>& SONS</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#estimate">Free Estimate</a></li>
+    <li><a href="#areas">Service Areas</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:6093991234" class="nav-phone">&#9742; (609) 399-1234</a>
+    <a href="#estimate" class="nav-cta">Free Estimate</a>
+  </div>
+  <div class="mobile-menu">&#9776;</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">&#9889; Licensed & Insured</div>
+      <h1>Ocean City's <span>Trusted Electrician</span> Since 1990</h1>
+      <p>Family-owned electrical service with over 50 years of combined experience. From panel upgrades to EV chargers, we handle it all.</p>
+      <div class="hero-btns">
+        <a href="#estimate" class="btn-yellow">Get a Free Estimate &#8594;</a>
+        <a href="tel:6093991234" class="btn-outline">&#9742; (609) 399-1234</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat-card">
+        <div class="stat-icon">&#9889;</div>
+        <div class="stat-text"><h3>50+ Years</h3><p>Combined Experience</p></div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-icon">&#127968;</div>
+        <div class="stat-text"><h3>10,000+</h3><p>Projects Completed</p></div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-icon">&#128170;</div>
+        <div class="stat-text"><h3>Family Owned</h3><p>Since 1990</p></div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-icon">&#127775;</div>
+        <div class="stat-text"><h3>5-Star Rated</h3><p>On Google & Yelp</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-light" id="services">
+  <div class="section-title fade-in">
+    <h2>Our Electrical Services</h2>
+    <p>Complete electrical solutions for homes and businesses</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#127968;</div>
+      <h3>Residential Electrical</h3>
+      <p>Complete home electrical services including wiring, outlets, switches, and whole-house rewiring.</p>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#127970;</div>
+      <h3>Commercial Electrical</h3>
+      <p>Office, retail, and restaurant electrical systems. Installations, upgrades, and maintenance.</p>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#9889;</div>
+      <h3>Panel Upgrades</h3>
+      <p>200-amp panel upgrades, circuit breaker replacement, and electrical panel installations.</p>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#128161;</div>
+      <h3>Lighting Design</h3>
+      <p>Interior, exterior, landscape, and recessed lighting design and installation.</p>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#127981;</div>
+      <h3>Generators</h3>
+      <p>Whole-home standby generator installation and maintenance. Never lose power again.</p>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#128664;</div>
+      <h3>EV Chargers</h3>
+      <p>Level 2 electric vehicle charger installation for your home or business.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark" id="why">
+  <div class="section-title fade-in">
+    <h2 style="color:white;">Why Choose Jackson & Sons?</h2>
+    <p>The difference experience makes</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-in">
+      <div class="why-icon">&#128220;</div>
+      <h3>Fully Licensed</h3>
+      <p>NJ licensed master electrician. Fully bonded and insured for your protection.</p>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-icon">&#128197;</div>
+      <h3>50+ Years Experience</h3>
+      <p>Owner experience dating back to 1973. We've seen and solved it all.</p>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-icon">&#128106;</div>
+      <h3>Family Owned</h3>
+      <p>Three generations of electricians proudly serving our community.</p>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-icon">&#128176;</div>
+      <h3>Free Estimates</h3>
+      <p>Upfront, honest pricing with no surprises. Free estimates on all projects.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-light" id="estimate">
+  <div class="section-title fade-in">
+    <h2>Request a Free Estimate</h2>
+    <p>Tell us about your project and we'll get back to you within 24 hours</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="estimate-form fade-in">
+    <form class="form-grid" onsubmit="return false;">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="(609) 555-1234">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>Residential Electrical</option>
+          <option>Commercial Electrical</option>
+          <option>Panel Upgrade</option>
+          <option>Lighting Installation</option>
+          <option>Generator Installation</option>
+          <option>EV Charger Installation</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Project Description</label>
+        <textarea placeholder="Tell us about your electrical project..."></textarea>
+      </div>
+      <div class="form-submit">
+        <button type="submit">Request Free Estimate</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section-dark" id="areas">
+  <div class="section-title fade-in">
+    <h2 style="color:white;">Service Areas</h2>
+    <p>Proudly serving the Jersey Shore</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="area-pills fade-in">
+    <span class="area-pill">Ocean City</span>
+    <span class="area-pill">Somers Point</span>
+    <span class="area-pill">Linwood</span>
+    <span class="area-pill">Northfield</span>
+    <span class="area-pill">Egg Harbor Township</span>
+    <span class="area-pill">Margate</span>
+    <span class="area-pill">Longport</span>
+    <span class="area-pill">Upper Township</span>
+    <span class="area-pill">Sea Isle City</span>
+    <span class="area-pill">Avalon</span>
+  </div>
+</section>
+
+<section class="section-light">
+  <div class="section-title fade-in">
+    <h2>What Our Customers Say</h2>
+    <p>Trusted by thousands of homeowners</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="test-grid">
+    <div class="test-card fade-in">
+      <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"Tom and his crew did an incredible job upgrading our panel and adding recessed lighting throughout. Professional, clean, and on time. Can't recommend them enough."</p>
+      <div class="test-author">- Robert M., Ocean City</div>
+    </div>
+    <div class="test-card fade-in">
+      <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"Had them install a whole-home generator before storm season. The work was flawless and they walked me through everything. True professionals with old-school values."</p>
+      <div class="test-author">- Karen S., Somers Point</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>TOM JACKSON <span>& SONS</span></h3>
+      <p>Family-owned electrical service proudly serving Ocean City and the Jersey Shore since 1990. Owner experience since 1973.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Residential</a></li>
+        <li><a href="#">Commercial</a></li>
+        <li><a href="#">Generators</a></li>
+        <li><a href="#">EV Chargers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:6093991234">(609) 399-1234</a></li>
+        <li><a href="#">Ocean City, NJ</a></li>
+        <li><a href="#">Somers Point, NJ</a></li>
+        <li><a href="#">Free Estimates</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Tom Jackson & Sons Electrical Service. All rights reserved.
+    <div class="footer-license">NJ Licensed Electrical Contractor | Fully Bonded & Insured</div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

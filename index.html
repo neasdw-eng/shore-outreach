@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shore Outreach — Mockup Gallery</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0a0e17;
+    color: #c8d6e5;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    padding: 3rem 1.5rem;
+  }
+  header { text-align: center; margin-bottom: 3rem; }
+  header h1 {
+    font-family: 'Courier New', 'Consolas', monospace;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  header h1 span { color: #00d4ff; }
+  header p { font-size: 0.95rem; color: #6b7c93; letter-spacing: 0.04em; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.25rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .card {
+    border: 1px solid #1a2332;
+    background: #0d1320;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .card:hover { border-color: #00d4ff; background: #101828; }
+  .card h2 {
+    font-family: 'Courier New', 'Consolas', monospace;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+  }
+  .card .location {
+    font-size: 0.82rem;
+    color: #00d4ff;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .card .file {
+    font-size: 0.75rem;
+    color: #3a4a5c;
+    font-family: 'Courier New', monospace;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid #141d2b;
+  }
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 0.75rem;
+    color: #2a3545;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: 'Courier New', monospace;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>//</span> Shore Outreach</h1>
+  <p>Website mockups for South Jersey shore businesses</p>
+</header>
+<div class="grid">
+  <a class="card" href="freda-realestate.html">
+    <h2>Freda Real Estate</h2>
+    <span class="location">Sea Isle City</span>
+    <span class="file">freda-realestate.html</span>
+  </a>
+  <a class="card" href="oc-dental.html">
+    <h2>Ocean City Dental Center</h2>
+    <span class="location">Ocean City</span>
+    <span class="file">oc-dental.html</span>
+  </a>
+  <a class="card" href="buccaneer-icecream.html">
+    <h2>The Buccaneer Ice Cream</h2>
+    <span class="location">Avalon</span>
+    <span class="file">buccaneer-icecream.html</span>
+  </a>
+  <a class="card" href="daniels-plumbing.html">
+    <h2>Daniels Plumbing &amp; Heating</h2>
+    <span class="location">Sea Isle City</span>
+    <span class="file">daniels-plumbing.html</span>
+  </a>
+  <a class="card" href="laricks-realestate.html">
+    <h2>Laricks Real Estate</h2>
+    <span class="location">Sea Isle City</span>
+    <span class="file">laricks-realestate.html</span>
+  </a>
+  <a class="card" href="bellevue-tavern.html">
+    <h2>The Bellevue Tavern</h2>
+    <span class="location">Cape May Court House</span>
+    <span class="file">bellevue-tavern.html</span>
+  </a>
+  <a class="card" href="diller-fisher.html">
+    <h2>Diller Fisher Realtors</h2>
+    <span class="location">Stone Harbor / Avalon</span>
+    <span class="file">diller-fisher.html</span>
+  </a>
+  <a class="card" href="holly-rennie.html">
+    <h2>Holly Rennie Real Estate</h2>
+    <span class="location">Stone Harbor / Avalon</span>
+    <span class="file">holly-rennie.html</span>
+  </a>
+  <a class="card" href="harris-house.html">
+    <h2>The Harris House Hotel</h2>
+    <span class="location">Ocean City</span>
+    <span class="file">harris-house.html</span>
+  </a>
+  <a class="card" href="bluewater-marina.html">
+    <h2>Blue Water Marina</h2>
+    <span class="location">Ocean City</span>
+    <span class="file">bluewater-marina.html</span>
+  </a>
+  <a class="card" href="7thstreet-surfshop.html">
+    <h2>7th Street Surf Shop</h2>
+    <span class="location">Ocean City</span>
+    <span class="file">7thstreet-surfshop.html</span>
+  </a>
+  <a class="card" href="northend-dental.html">
+    <h2>North End Dental Associates</h2>
+    <span class="location">Ocean City</span>
+    <span class="file">northend-dental.html</span>
+  </a>
+  <a class="card" href="tomjackson-electric.html">
+    <h2>Tom Jackson &amp; Sons Electric</h2>
+    <span class="location">Ocean City</span>
+    <span class="file">tomjackson-electric.html</span>
+  </a>
+  <a class="card" href="dimarco-electric.html">
+    <h2>DiMarco Electric</h2>
+    <span class="location">Ocean City</span>
+    <span class="file">dimarco-electric.html</span>
+  </a>
+  <a class="card" href="lenegan-plumbing.html">
+    <h2>Lenegan Plumbing &amp; HVAC</h2>
+    <span class="location">Ocean City</span>
+    <span class="file">lenegan-plumbing.html</span>
+  </a>
+</div>
+<footer>Shore Digital Solutions &mdash; 15 Mockups</footer>
+</body>
+</html>

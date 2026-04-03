@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holly Rennie Real Estate | Ferguson Dechert | Stone Harbor & Avalon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --charcoal: #2d3436;
+  --white: #ffffff;
+  --gold: #d4a76a;
+  --blue: #5f9ea0;
+  --gray: #636e72;
+  --light: #f8f7f4;
+  --charcoal-light: #45505a;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mockup-banner {
+  background: var(--charcoal);
+  color: var(--white);
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+.mockup-banner span { color: var(--gold); }
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(45, 52, 54, 0.06);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.15rem;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+.nav-logo small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray);
+  font-weight: 500;
+}
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--charcoal);
+  font-weight: 500;
+  font-size: 0.88rem;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: var(--charcoal);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--charcoal-light); }
+.hamburger { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--charcoal); }
+
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: block; }
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ---- HERO ---- */
+.hero {
+  background: linear-gradient(135deg, var(--charcoal) 0%, #3d4a4f 50%, var(--charcoal-light) 100%);
+  color: var(--white);
+  padding: 120px 24px 110px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at 30% 80%, rgba(212, 167, 106, 0.12) 0%, transparent 55%),
+              radial-gradient(ellipse at 70% 20%, rgba(95, 158, 160, 0.1) 0%, transparent 55%);
+}
+.hero-content { position: relative; z-index: 1; max-width: 750px; margin: 0 auto; }
+.hero-badge {
+  display: inline-block;
+  background: rgba(212, 167, 106, 0.15);
+  border: 1px solid rgba(212, 167, 106, 0.4);
+  color: var(--gold);
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.hero .subtitle {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  opacity: 0.8;
+  margin-bottom: 40px;
+}
+.btn-gold {
+  background: var(--gold);
+  color: var(--charcoal);
+  padding: 16px 40px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  display: inline-block;
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212, 167, 106, 0.4); }
+
+/* ---- SECTIONS ---- */
+section { padding: 80px 24px; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  display: inline-block;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 400;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--gray);
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+/* ---- SEARCH ---- */
+.search-section { background: var(--light); }
+.search-bar {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  margin-top: 36px;
+  box-shadow: 0 4px 24px rgba(45, 52, 54, 0.06);
+}
+.search-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+.search-field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.search-field select, .search-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(45, 52, 54, 0.1);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  background: var(--light);
+}
+.search-btn {
+  background: var(--charcoal);
+  color: white;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  white-space: nowrap;
+}
+.search-btn:hover { background: var(--charcoal-light); }
+
+@media (max-width: 768px) {
+  .search-fields { grid-template-columns: 1fr; }
+}
+
+/* ---- RENTALS ---- */
+.rentals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+.rental-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s;
+  border: 1px solid rgba(45, 52, 54, 0.06);
+}
+.rental-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(45, 52, 54, 0.1); }
+.rental-image {
+  aspect-ratio: 16/10;
+  position: relative;
+}
+.rental-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--gold);
+  color: var(--charcoal);
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.rental-info { padding: 20px; }
+.rental-price {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+.rental-address { color: var(--gray); font-size: 0.88rem; margin-bottom: 12px; }
+.rental-specs { display: flex; gap: 16px; }
+.rental-spec { font-size: 0.8rem; color: var(--gray); font-weight: 500; }
+
+@media (max-width: 768px) {
+  .rentals-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- HIGHLIGHT ---- */
+.highlight-section {
+  background: linear-gradient(135deg, var(--charcoal), var(--charcoal-light));
+  color: white;
+  text-align: center;
+}
+.highlight-section .section-label { color: var(--gold); }
+.highlight-section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 400;
+  max-width: 700px;
+  margin: 0 auto 24px;
+  line-height: 1.3;
+}
+.highlight-section p { color: rgba(255,255,255,0.7); max-width: 550px; margin: 0 auto 36px; line-height: 1.7; }
+
+/* ---- SERVICES ---- */
+.services-section { background: var(--light); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 48px;
+}
+.service-card {
+  background: white;
+  border-radius: 16px;
+  padding: 36px 28px;
+  text-align: center;
+  transition: all 0.3s;
+  border: 1px solid rgba(45, 52, 54, 0.04);
+}
+.service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(45, 52, 54, 0.08); }
+.service-icon {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 1.5rem;
+}
+.service-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.2rem; margin-bottom: 10px; }
+.service-card p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+
+@media (max-width: 768px) {
+  .services-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- TESTIMONIAL ---- */
+.testimonial-section { text-align: center; }
+.testimonial-card {
+  max-width: 700px;
+  margin: 36px auto 0;
+  background: var(--light);
+  border-radius: 20px;
+  padding: 48px 40px;
+  position: relative;
+}
+.testimonial-card::before {
+  content: '\201C';
+  font-family: 'DM Serif Display', serif;
+  font-size: 5rem;
+  color: var(--gold);
+  opacity: 0.3;
+  position: absolute;
+  top: 10px;
+  left: 30px;
+  line-height: 1;
+}
+.testimonial-card blockquote {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--charcoal);
+  font-style: italic;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+.testimonial-author { font-weight: 700; font-size: 0.9rem; }
+.testimonial-detail { color: var(--gray); font-size: 0.85rem; }
+
+/* ---- CONTACT ---- */
+.contact-section { background: var(--light); }
+.contact-box {
+  background: white;
+  border-radius: 20px;
+  padding: 48px;
+  margin-top: 36px;
+  max-width: 600px;
+  box-shadow: 0 4px 24px rgba(45, 52, 54, 0.04);
+}
+.contact-box .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.contact-box input, .contact-box textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(45, 52, 54, 0.1);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  background: var(--light);
+  margin-bottom: 16px;
+}
+.contact-box textarea { resize: vertical; min-height: 100px; }
+.contact-box button {
+  background: var(--charcoal);
+  color: white;
+  padding: 16px 40px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.contact-box button:hover { background: var(--charcoal-light); }
+
+@media (max-width: 768px) {
+  .contact-box .form-row { grid-template-columns: 1fr; }
+  .contact-box { padding: 32px 24px; }
+}
+
+/* ---- FOOTER ---- */
+footer {
+  background: var(--charcoal);
+  color: var(--white);
+  padding: 48px 24px 24px;
+  text-align: center;
+}
+.footer-inner { max-width: 1100px; margin: 0 auto; }
+.footer-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+.footer-sub { font-size: 0.75rem; opacity: 0.5; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 24px; }
+.footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; list-style: none; margin-bottom: 32px; }
+.footer-links a { color: var(--white); text-decoration: none; opacity: 0.6; font-size: 0.9rem; transition: opacity 0.2s; }
+.footer-links a:hover { opacity: 1; }
+.footer-divider { height: 1px; background: rgba(255,255,255,0.08); margin-bottom: 24px; }
+.footer-copy { font-size: 0.8rem; opacity: 0.4; }
+</style>
+</head>
+<body>
+
+<div class="mockup-banner">Preview mockup — designed for <span>Holly Rennie Real Estate</span> by Nick Eisele</div>
+
+<nav>
+  <a href="#" class="nav-logo">Holly Rennie Real Estate<small>Ferguson Dechert</small></a>
+  <ul class="nav-links">
+    <li><a href="#rentals">Rentals</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#search" class="nav-cta">Find a Rental</a>
+  <button class="hamburger" aria-label="Menu">&#9776;</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Ferguson Dechert</div>
+    <h1>Holly Rennie Real Estate</h1>
+    <p class="subtitle">Your Shore Home Expert</p>
+    <a href="#search" class="btn-gold">Find Your Rental</a>
+  </div>
+</section>
+
+<section class="search-section" id="search">
+  <div class="section-inner fade-in">
+    <div class="section-label">Rental Search</div>
+    <h2 class="section-title">Find Your Perfect Vacation Home</h2>
+    <p class="section-subtitle">Browse the largest vacation rental selection on Seven Mile Island. Book directly for the best experience.</p>
+    <div class="search-bar">
+      <div class="search-fields">
+        <div class="search-field">
+          <label>Check In</label>
+          <input type="text" placeholder="mm/dd/yyyy" />
+        </div>
+        <div class="search-field">
+          <label>Check Out</label>
+          <input type="text" placeholder="mm/dd/yyyy" />
+        </div>
+        <div class="search-field">
+          <label>Bedrooms</label>
+          <select>
+            <option>Any</option>
+            <option>2+</option>
+            <option>3+</option>
+            <option>4+</option>
+            <option>5+</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Location</label>
+          <select>
+            <option>All Areas</option>
+            <option>Stone Harbor</option>
+            <option>Avalon</option>
+          </select>
+        </div>
+        <button class="search-btn">Search</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rentals">
+  <div class="section-inner fade-in">
+    <div class="section-label">Featured Rentals</div>
+    <h2 class="section-title">This Week's Top Picks</h2>
+    <p class="section-subtitle">Hand-selected vacation homes for unforgettable shore memories.</p>
+    <div class="rentals-grid">
+      <div class="rental-card fade-in">
+        <div class="rental-image" style="background: linear-gradient(135deg, #2d3436, #5f9ea0);">
+          <span class="rental-tag">Featured</span>
+        </div>
+        <div class="rental-info">
+          <div class="rental-price">$4,500 / week</div>
+          <div class="rental-address">Oceanfront, Stone Harbor</div>
+          <div class="rental-specs">
+            <span class="rental-spec">4 Bed</span>
+            <span class="rental-spec">3 Bath</span>
+            <span class="rental-spec">Sleeps 10</span>
+          </div>
+        </div>
+      </div>
+      <div class="rental-card fade-in">
+        <div class="rental-image" style="background: linear-gradient(135deg, #d4a76a, #2d3436);">
+          <span class="rental-tag">Popular</span>
+        </div>
+        <div class="rental-info">
+          <div class="rental-price">$3,200 / week</div>
+          <div class="rental-address">Beach Block, Avalon</div>
+          <div class="rental-specs">
+            <span class="rental-spec">3 Bed</span>
+            <span class="rental-spec">2 Bath</span>
+            <span class="rental-spec">Sleeps 8</span>
+          </div>
+        </div>
+      </div>
+      <div class="rental-card fade-in">
+        <div class="rental-image" style="background: linear-gradient(135deg, #5f9ea0, #d4a76a);">
+          <span class="rental-tag">New</span>
+        </div>
+        <div class="rental-info">
+          <div class="rental-price">$6,800 / week</div>
+          <div class="rental-address">Bayfront Estate, Stone Harbor</div>
+          <div class="rental-specs">
+            <span class="rental-spec">6 Bed</span>
+            <span class="rental-spec">4 Bath</span>
+            <span class="rental-spec">Sleeps 14</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="highlight-section" id="about">
+  <div class="section-inner fade-in">
+    <div class="section-label">Why Holly Rennie</div>
+    <h2>The Largest Vacation Rental Selection on Seven Mile Island</h2>
+    <p>With decades of local expertise and hundreds of properties, Holly Rennie offers unmatched access to the best vacation homes in Stone Harbor and Avalon.</p>
+    <a href="#search" class="btn-gold">Browse All Rentals</a>
+  </div>
+</section>
+
+<section class="services-section" id="services">
+  <div class="section-inner fade-in">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Full-Service Real Estate</h2>
+    <p class="section-subtitle">Whether you're looking for a week at the shore or a forever home, we're here for you.</p>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-icon" style="background: rgba(212, 167, 106, 0.12);">🏠</div>
+        <h3>Property Sales</h3>
+        <p>Buy or sell with confidence. Our agents know every block of Seven Mile Island.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon" style="background: rgba(95, 158, 160, 0.12);">🌊</div>
+        <h3>Vacation Rentals</h3>
+        <p>The largest rental selection on the island, from cozy cottages to luxury estates.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon" style="background: rgba(45, 52, 54, 0.08);">📊</div>
+        <h3>Market Analysis</h3>
+        <p>Data-driven insights to help you make smart real estate decisions at the shore.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial-section">
+  <div class="section-inner fade-in">
+    <div class="section-label">Client Love</div>
+    <h2 class="section-title">What Our Clients Say</h2>
+    <div class="testimonial-card">
+      <blockquote>Holly made our first vacation rental experience absolutely seamless. She found us the perfect house in Stone Harbor, handled everything, and made us feel like family. We've been booking with her every summer since.</blockquote>
+      <p class="testimonial-author">The Morrison Family</p>
+      <p class="testimonial-detail">Stone Harbor Renters Since 2018</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="section-inner fade-in">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Let's Find Your Shore Home</h2>
+    <p class="section-subtitle">Whether you know exactly what you want or need guidance, Holly is here to help.</p>
+    <div class="contact-box">
+      <div class="form-row">
+        <input type="text" placeholder="First Name" />
+        <input type="text" placeholder="Last Name" />
+      </div>
+      <input type="email" placeholder="Email Address" />
+      <input type="tel" placeholder="Phone Number" />
+      <textarea placeholder="Tell me about your ideal shore home..."></textarea>
+      <button type="button">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Holly Rennie Real Estate</div>
+    <p class="footer-sub">Ferguson Dechert</p>
+    <ul class="footer-links">
+      <li><a href="#search">Rentals</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="footer-divider"></div>
+    <p class="footer-copy">&copy; 2025 Holly Rennie Real Estate. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

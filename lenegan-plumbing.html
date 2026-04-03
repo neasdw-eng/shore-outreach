@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lenegan Plumbing, Heating & AC — Ocean City, NJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --dark-blue: #1e293b;
+  --dark-blue-2: #0f172a;
+  --white: #ffffff;
+  --red: #dc2626;
+  --red-dark: #b91c1c;
+  --cool-gray: #94a3b8;
+  --bg-light: #f8fafc;
+  --blue-accent: #3b82f6;
+}
+body { font-family: 'Inter', sans-serif; color: var(--dark-blue); background: var(--white); overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+
+.preview-banner {
+  background: var(--red);
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  letter-spacing: 0.5px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 5%;
+  background: rgba(30,41,59,0.98);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 37px;
+  z-index: 999;
+}
+.nav-logo { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 800; color: white; line-height: 1.2; }
+.nav-logo span { color: var(--red); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.7); transition: color 0.3s; }
+.nav-links a:hover { color: var(--red); }
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.nav-phone { color: white; font-weight: 700; font-size: 15px; }
+.nav-phone span { color: var(--red); }
+.nav-cta {
+  background: var(--red);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+.nav-cta:hover { background: var(--red-dark); transform: translateY(-1px); }
+.mobile-menu { display: none; cursor: pointer; font-size: 26px; color: white; }
+
+/* Hero */
+.hero {
+  min-height: 95vh;
+  display: flex;
+  align-items: center;
+  background: var(--dark-blue);
+  position: relative;
+  overflow: hidden;
+  padding: 80px 5%;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(220,38,38,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(59,130,246,0.04) 0%, transparent 50%);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 60px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(220,38,38,0.1);
+  border: 1px solid rgba(220,38,38,0.2);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(32px, 5vw, 50px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: white;
+  margin-bottom: 20px;
+}
+.hero h1 .red { color: var(--red); }
+.hero p { font-size: 18px; color: var(--cool-gray); line-height: 1.7; margin-bottom: 32px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-red {
+  background: var(--red);
+  color: white;
+  padding: 16px 32px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 15px;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-red:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(220,38,38,0.3); }
+.btn-outline {
+  background: transparent;
+  color: white;
+  padding: 16px 32px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  border: 2px solid rgba(255,255,255,0.2);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.btn-outline:hover { border-color: var(--red); color: var(--red); }
+
+/* Hero Right - Trane Partner */
+.hero-right { display: flex; flex-direction: column; gap: 20px; }
+.partner-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  transition: all 0.4s;
+}
+.partner-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.15); }
+.partner-logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.partner-card p { font-size: 13px; color: var(--cool-gray); }
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.mini-stat {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+.mini-stat h3 { color: white; font-size: 22px; font-weight: 800; }
+.mini-stat p { color: var(--cool-gray); font-size: 12px; margin-top: 2px; }
+
+/* Sections */
+section { padding: 80px 5%; }
+.section-dark { background: var(--dark-blue); color: white; }
+.section-dark2 { background: var(--dark-blue-2); color: white; }
+.section-light { background: var(--bg-light); }
+.section-title { text-align: center; margin-bottom: 50px; }
+.section-title h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.section-title p { color: var(--cool-gray); font-size: 16px; max-width: 500px; margin: 0 auto; }
+.accent-line { width: 50px; height: 3px; background: var(--red); margin: 14px auto 0; border-radius: 2px; }
+
+/* Services */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.svc-card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px 28px;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.svc-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--red);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.svc-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+.svc-card:hover::before { transform: scaleX(1); }
+.svc-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(220,38,38,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+.svc-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.svc-card p { font-size: 14px; color: var(--cool-gray); line-height: 1.6; }
+
+/* Trane Partner */
+.trane-section {
+  background: linear-gradient(135deg, var(--dark-blue-2), var(--dark-blue));
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.trane-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(220,38,38,0.05), transparent 70%);
+}
+.trane-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.trane-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.06);
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 32px 48px;
+  margin-bottom: 28px;
+}
+.trane-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+}
+.trane-sub { font-size: 14px; color: var(--cool-gray); margin-top: 6px; letter-spacing: 2px; text-transform: uppercase; }
+.trane-section h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(24px, 3.5vw, 32px);
+  color: white;
+  margin-bottom: 16px;
+}
+.trane-section > .trane-content > p { color: var(--cool-gray); font-size: 16px; line-height: 1.7; }
+
+/* Emergency */
+.emergency {
+  background: var(--red);
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.emergency::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 50%, rgba(0,0,0,0.1) 0%, transparent 50%);
+}
+.emergency-content { position: relative; z-index: 1; }
+.emergency-icon { font-size: 56px; margin-bottom: 20px; }
+.emergency h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.emergency p { font-size: 18px; opacity: 0.9; margin-bottom: 28px; max-width: 600px; margin-left: auto; margin-right: auto; }
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  color: var(--red);
+  padding: 16px 36px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 16px;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+.emergency-note {
+  margin-top: 20px;
+  font-size: 14px;
+  opacity: 0.8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Form */
+.form-section { background: var(--bg-light); }
+.estimate-form {
+  max-width: 700px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.1);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s;
+  background: var(--bg-light);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--red); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-submit { grid-column: 1 / -1; text-align: center; margin-top: 8px; }
+.form-submit button {
+  background: var(--red);
+  color: white;
+  padding: 16px 48px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.form-submit button:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(220,38,38,0.3); }
+
+/* Testimonials */
+.test-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.test-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 32px;
+}
+.test-stars { color: #fbbf24; font-size: 18px; margin-bottom: 16px; letter-spacing: 2px; }
+.test-card p { font-size: 15px; color: var(--cool-gray); line-height: 1.7; font-style: italic; margin-bottom: 16px; }
+.test-author { font-size: 14px; font-weight: 700; color: white; }
+
+/* License Area */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.info-card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.info-icon { font-size: 32px; margin-bottom: 12px; }
+.info-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.info-card p { font-size: 14px; color: var(--cool-gray); line-height: 1.6; }
+
+/* Footer */
+footer {
+  background: var(--dark-blue-2);
+  padding: 60px 5% 30px;
+  color: white;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto 40px;
+}
+.footer-brand h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; margin-bottom: 12px; line-height: 1.3; }
+.footer-brand h3 span { color: var(--red); }
+.footer-brand p { font-size: 14px; color: var(--cool-gray); line-height: 1.6; }
+.footer-col h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: var(--red); margin-bottom: 16px; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a { font-size: 14px; color: var(--cool-gray); transition: color 0.3s; }
+.footer-col a:hover { color: white; }
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+}
+.footer-license { margin-top: 6px; font-size: 12px; color: rgba(255,255,255,0.2); }
+
+@media (max-width: 768px) {
+  .nav-links, .nav-right { display: none; }
+  .mobile-menu { display: block; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .form-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  section { padding: 60px 5%; }
+}
+</style>
+</head>
+<body>
+
+<div class="preview-banner">Preview mockup — designed for Lenegan Plumbing, Heating & AC by Nick Eisele</div>
+
+<nav>
+  <div class="nav-logo">LENEGAN <span>PHC</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#trane">Trane Partner</a></li>
+    <li><a href="#emergency">Emergency</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:6093991234" class="nav-phone"><span>&#9742;</span> (609) 399-1234</a>
+    <a href="#contact" class="nav-cta">Schedule Service</a>
+  </div>
+  <div class="mobile-menu">&#9776;</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">&#10052;&#65039; Trane Authorized Dealer</div>
+      <h1>Ocean City's Full-Service <span class="red">Home Comfort</span> Experts</h1>
+      <p>Plumbing, heating, and air conditioning you can count on. Keeping Jersey Shore homes comfortable since day one.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-red">Schedule Service &#8594;</a>
+        <a href="tel:6093991234" class="btn-outline">&#9742; (609) 399-1234</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="partner-card">
+        <div class="partner-logo">TRANE</div>
+        <p>Authorized Dealer</p>
+      </div>
+      <div class="hero-stats">
+        <div class="mini-stat"><h3>24/7</h3><p>Emergency Service</p></div>
+        <div class="mini-stat"><h3>NJ #9034</h3><p>Licensed</p></div>
+        <div class="mini-stat"><h3>100%</h3><p>Satisfaction</p></div>
+        <div class="mini-stat"><h3>5-Star</h3><p>Google Rating</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-light" id="services">
+  <div class="section-title fade-in">
+    <h2>Our Services</h2>
+    <p>Complete home comfort solutions under one roof</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#128688;</div>
+      <h3>Plumbing</h3>
+      <p>Repairs, installations, pipe work, water heaters, sump pumps, and complete plumbing system maintenance.</p>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#128293;</div>
+      <h3>Heating</h3>
+      <p>Furnace repair, boiler service, heat pump installation, and whole-home heating system design.</p>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#10052;&#65039;</div>
+      <h3>Air Conditioning</h3>
+      <p>AC installation, repair, and maintenance. Ductless mini-splits and central air systems.</p>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#127777;&#65039;</div>
+      <h3>Water Heaters</h3>
+      <p>Tank and tankless water heater installation, repair, and replacement. Same-day service available.</p>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#129693;</div>
+      <h3>Drain Cleaning</h3>
+      <p>Clogged drains, sewer line cleaning, video inspection, and hydro-jetting services.</p>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#128295;</div>
+      <h3>HVAC Maintenance</h3>
+      <p>Annual tune-ups, preventive maintenance plans, and system inspections to maximize efficiency.</p>
+    </div>
+  </div>
+</section>
+
+<section class="trane-section" id="trane">
+  <div class="trane-content fade-in">
+    <div class="trane-badge">
+      <div class="trane-text">TRANE</div>
+      <div class="trane-sub">Authorized Dealer</div>
+    </div>
+    <h2>Certified Trane Comfort Specialist</h2>
+    <p>As a Trane Authorized Dealer, we offer the industry's most reliable heating and cooling systems backed by factory-trained technicians and exclusive warranties. When you choose Lenegan, you're choosing the best.</p>
+  </div>
+</section>
+
+<section class="emergency" id="emergency">
+  <div class="emergency-content fade-in">
+    <div class="emergency-icon">&#128680;</div>
+    <h2>24/7 Emergency Service</h2>
+    <p>Burst pipe at midnight? Furnace out in January? We're here when you need us most. Our emergency team is available around the clock, 365 days a year.</p>
+    <a href="tel:6093991234" class="btn-white">&#9742; Call Emergency Line</a>
+    <div class="emergency-note">
+      <span>&#9201;</span> Average response time under 60 minutes
+    </div>
+  </div>
+</section>
+
+<section class="form-section" id="contact">
+  <div class="section-title fade-in">
+    <h2>Request Service</h2>
+    <p>Schedule your appointment online</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="estimate-form fade-in">
+    <form class="form-grid" onsubmit="return false;">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="(609) 555-1234">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>Plumbing Repair</option>
+          <option>Heating Service</option>
+          <option>AC Repair / Install</option>
+          <option>Water Heater</option>
+          <option>Drain Cleaning</option>
+          <option>HVAC Maintenance</option>
+          <option>Emergency Service</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Describe the Issue</label>
+        <textarea placeholder="Tell us what's going on..."></textarea>
+      </div>
+      <div class="form-submit">
+        <button type="submit">Request Service</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section-dark">
+  <div class="section-title fade-in">
+    <h2 style="color:white;">What Homeowners Say</h2>
+    <p>Trusted by families across Ocean City</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="test-grid">
+    <div class="test-card fade-in">
+      <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"Our AC died on the hottest day of the summer. Lenegan had a tech at our house within an hour and had us back to cool air by that evening. Lifesavers."</p>
+      <div class="test-author">- Mark T., Ocean City</div>
+    </div>
+    <div class="test-card fade-in">
+      <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"We've used Lenegan for plumbing, heating, and AC over the years. Always reliable, always fair pricing, and their work is top-notch. The only HVAC company we trust."</p>
+      <div class="test-author">- Lisa M., Somers Point</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title fade-in">
+    <h2>Service Area & Credentials</h2>
+    <p>Licensed, insured, and ready to serve</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="info-grid">
+    <div class="info-card fade-in">
+      <div class="info-icon">&#128205;</div>
+      <h3>Location</h3>
+      <p>200 West Ave<br>Ocean City, NJ 08226</p>
+    </div>
+    <div class="info-card fade-in">
+      <div class="info-icon">&#128220;</div>
+      <h3>NJ License #9034</h3>
+      <p>Licensed Master Plumber<br>HVAC Contractor</p>
+    </div>
+    <div class="info-card fade-in">
+      <div class="info-icon">&#127942;</div>
+      <h3>Trane Partner</h3>
+      <p>Authorized Trane Dealer<br>Factory-Trained Technicians</p>
+    </div>
+    <div class="info-card fade-in">
+      <div class="info-icon">&#128222;</div>
+      <h3>Contact</h3>
+      <p>(609) 399-1234<br>24/7 Emergency Line</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>LENEGAN <span>PLUMBING, HEATING & AC</span></h3>
+      <p>Full-service plumbing, heating, and air conditioning for Ocean City and the Jersey Shore. Trane Authorized Dealer. NJ License #9034.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Plumbing</a></li>
+        <li><a href="#">Heating</a></li>
+        <li><a href="#">Air Conditioning</a></li>
+        <li><a href="#">Emergency</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:6093991234">(609) 399-1234</a></li>
+        <li><a href="#">200 West Ave</a></li>
+        <li><a href="#">Ocean City, NJ 08226</a></li>
+        <li><a href="#">24/7 Emergency</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Lenegan Plumbing, Heating & Air Conditioning. All rights reserved.
+    <div class="footer-license">NJ Master Plumber License #9034 | Trane Authorized Dealer | Fully Insured</div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

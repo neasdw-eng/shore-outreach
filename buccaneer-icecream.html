@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Buccaneer Ice Cream & Candies | Avalon, NJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream: #fef9ef;
+  --brown: #5c3d2e;
+  --pink: #e8508a;
+  --mint: #4ade80;
+  --gold: #d4a24e;
+  --brown-light: #8b6651;
+  --pink-light: #f5a3c7;
+  --cream-dark: #f5edd8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--brown);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- MOCKUP BANNER ---- */
+.mockup-banner {
+  background: var(--brown);
+  color: var(--cream);
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+.mockup-banner span { color: var(--gold); }
+
+/* ---- NAV ---- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(254, 249, 239, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(92, 61, 46, 0.08);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.nav-logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  color: var(--brown);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-logo .skull { font-size: 1.5rem; }
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--brown);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--pink); }
+.nav-cta {
+  background: var(--pink);
+  color: #fff !important;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-weight: 800 !important;
+  transition: transform 0.2s, box-shadow 0.2s !important;
+}
+.nav-cta:hover { transform: scale(1.05); box-shadow: 0 4px 20px rgba(232, 80, 138, 0.35); }
+.mobile-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--brown); }
+
+/* ---- HERO ---- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(74, 222, 128, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(232, 80, 138, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(212, 162, 78, 0.08) 0%, transparent 60%),
+    var(--cream);
+  overflow: hidden;
+}
+.hero-bg-icons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-bg-icons span {
+  position: absolute;
+  font-size: 2.5rem;
+  opacity: 0.08;
+  animation: floatIcon 18s ease-in-out infinite;
+}
+.hero-bg-icons span:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+.hero-bg-icons span:nth-child(2) { top: 20%; right: 10%; animation-delay: -3s; font-size: 3rem; }
+.hero-bg-icons span:nth-child(3) { bottom: 25%; left: 15%; animation-delay: -6s; }
+.hero-bg-icons span:nth-child(4) { top: 50%; right: 5%; animation-delay: -9s; font-size: 2rem; }
+.hero-bg-icons span:nth-child(5) { bottom: 10%; right: 20%; animation-delay: -12s; font-size: 3.5rem; }
+.hero-bg-icons span:nth-child(6) { top: 35%; left: 40%; animation-delay: -15s; }
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-20px) rotate(5deg); }
+  66% { transform: translateY(10px) rotate(-3deg); }
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 800px; }
+.hero-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 6px 20px;
+  border-radius: 999px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  animation: fadeInUp 0.8s ease both;
+}
+.hero h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 1.05;
+  color: var(--brown);
+  margin-bottom: 8px;
+  animation: fadeInUp 0.8s ease 0.15s both;
+}
+.hero h1 .accent { color: var(--pink); }
+.hero-tagline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  color: var(--brown-light);
+  margin-bottom: 12px;
+  animation: fadeInUp 0.8s ease 0.3s both;
+}
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--brown-light);
+  margin-bottom: 36px;
+  font-weight: 600;
+  animation: fadeInUp 0.8s ease 0.45s both;
+}
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease 0.6s both;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 36px;
+  border-radius: 999px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary {
+  background: var(--pink);
+  color: #fff;
+  box-shadow: 0 4px 24px rgba(232, 80, 138, 0.3);
+}
+.btn-primary:hover { box-shadow: 0 8px 32px rgba(232, 80, 138, 0.45); }
+.btn-secondary {
+  background: #fff;
+  color: var(--brown);
+  box-shadow: 0 2px 16px rgba(92, 61, 46, 0.1);
+  border: 2px solid var(--cream-dark);
+}
+
+.hero-social-proof {
+  margin-top: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  animation: fadeInUp 0.8s ease 0.75s both;
+}
+.stars { color: var(--gold); font-size: 1.2rem; letter-spacing: 2px; }
+.hero-social-proof p { font-size: 0.9rem; color: var(--brown-light); font-weight: 600; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- WAVE DIVIDER ---- */
+.wave-divider {
+  display: block;
+  width: 100%;
+  height: 60px;
+  margin-top: -1px;
+}
+.wave-divider.flip { transform: scaleY(-1); margin-top: 0; margin-bottom: -1px; }
+
+/* ---- SECTIONS ---- */
+section { padding: 80px 24px; }
+.section-header { text-align: center; max-width: 600px; margin: 0 auto 48px; }
+.section-header h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  margin-bottom: 12px;
+}
+.section-header p { color: var(--brown-light); font-size: 1.05rem; line-height: 1.6; }
+.section-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 8px;
+}
+
+/* ---- MENU ---- */
+.menu-section { background: #fff; }
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.menu-card {
+  background: var(--cream);
+  border-radius: 24px;
+  padding: 36px 24px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: default;
+  border: 2px solid transparent;
+}
+.menu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(92, 61, 46, 0.1);
+  border-color: var(--pink-light);
+}
+.menu-card .emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 16px;
+  transition: transform 0.3s;
+}
+.menu-card:hover .emoji {
+  animation: wobble 0.6s ease;
+}
+@keyframes wobble {
+  0% { transform: rotate(0); }
+  20% { transform: rotate(12deg); }
+  40% { transform: rotate(-10deg); }
+  60% { transform: rotate(6deg); }
+  80% { transform: rotate(-3deg); }
+  100% { transform: rotate(0); }
+}
+.menu-card h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+.menu-card p { font-size: 0.85rem; color: var(--brown-light); line-height: 1.5; }
+
+/* ---- FEATURED FLAVORS ---- */
+.flavors-section { background: var(--cream); }
+.flavors-scroll {
+  display: flex;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.flavors-scroll::-webkit-scrollbar { height: 6px; }
+.flavors-scroll::-webkit-scrollbar-track { background: var(--cream-dark); border-radius: 3px; }
+.flavors-scroll::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+.flavor-chip {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 12px rgba(92, 61, 46, 0.06);
+  border: 2px solid var(--cream-dark);
+  transition: border-color 0.2s;
+  white-space: nowrap;
+}
+.flavor-chip:hover { border-color: var(--mint); }
+.flavor-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.flavor-chip h4 { font-weight: 800; font-size: 0.95rem; }
+.flavor-chip span { font-size: 0.8rem; color: var(--brown-light); }
+
+/* ---- ORDER ---- */
+.order-section {
+  background: linear-gradient(135deg, var(--brown) 0%, #3d261c 100%);
+  color: var(--cream);
+  position: relative;
+}
+.order-section .section-label { color: var(--gold); }
+.order-section .section-header p { color: rgba(254, 249, 239, 0.7); }
+.order-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  max-width: 900px;
+  margin: 0 auto;
+  align-items: start;
+}
+.order-info h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  color: var(--gold);
+}
+.order-info p { line-height: 1.8; opacity: 0.85; margin-bottom: 20px; }
+.order-perks { list-style: none; }
+.order-perks li {
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+.order-perks li::before {
+  content: '✓';
+  background: var(--mint);
+  color: var(--brown);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.order-form-card {
+  background: rgba(254, 249, 239, 0.07);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(254, 249, 239, 0.12);
+  border-radius: 24px;
+  padding: 36px;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  color: rgba(254, 249, 239, 0.8);
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 2px solid rgba(254, 249, 239, 0.12);
+  background: rgba(254, 249, 239, 0.06);
+  color: var(--cream);
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-group input::placeholder, .form-group textarea::placeholder { color: rgba(254, 249, 239, 0.35); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+.form-group select option { color: var(--brown); background: var(--cream); }
+.form-group textarea { resize: vertical; min-height: 80px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.btn-order {
+  width: 100%;
+  justify-content: center;
+  background: var(--gold);
+  color: var(--brown);
+  font-size: 1.1rem;
+  padding: 18px;
+  box-shadow: 0 4px 24px rgba(212, 162, 78, 0.3);
+}
+.btn-order:hover { box-shadow: 0 8px 32px rgba(212, 162, 78, 0.5); }
+
+/* ---- ABOUT ---- */
+.about-section { background: #fff; }
+.about-content {
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.about-image {
+  aspect-ratio: 4/5;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--pink-light) 0%, var(--gold) 50%, var(--mint) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.about-image::after {
+  content: '🏴‍☠️🍦';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  background: rgba(254, 249, 239, 0.2);
+}
+.about-text h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+.about-text p {
+  color: var(--brown-light);
+  line-height: 1.8;
+  margin-bottom: 16px;
+  font-size: 1rem;
+}
+.about-stat-row {
+  display: flex;
+  gap: 32px;
+  margin-top: 28px;
+}
+.about-stat .num {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  color: var(--pink);
+}
+.about-stat .label { font-size: 0.85rem; color: var(--brown-light); font-weight: 600; }
+
+/* ---- GALLERY ---- */
+.gallery-section { background: var(--cream); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 200px;
+  gap: 12px;
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.gallery-item {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.gallery-item:hover { transform: scale(1.03); z-index: 2; }
+.gallery-item:nth-child(1) { grid-row: span 2; background: linear-gradient(135deg, #fce4ec, #f8bbd0); }
+.gallery-item:nth-child(2) { background: linear-gradient(135deg, #e8f5e9, #a5d6a7); }
+.gallery-item:nth-child(3) { background: linear-gradient(135deg, #fff3e0, #ffcc80); }
+.gallery-item:nth-child(4) { background: linear-gradient(135deg, #e1f5fe, #81d4fa); }
+.gallery-item:nth-child(5) { grid-column: span 2; background: linear-gradient(135deg, #fef9ef, #d4a24e); }
+.gallery-item:nth-child(6) { background: linear-gradient(135deg, #f3e5f5, #ce93d8); }
+.gallery-item::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  opacity: 0.5;
+}
+.gallery-item:nth-child(1)::after { content: '🍨'; }
+.gallery-item:nth-child(2)::after { content: '🍦'; }
+.gallery-item:nth-child(3)::after { content: '🍫'; }
+.gallery-item:nth-child(4)::after { content: '🥤'; }
+.gallery-item:nth-child(5)::after { content: '🏖️'; }
+.gallery-item:nth-child(6)::after { content: '🍬'; }
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  background: linear-gradient(transparent, rgba(92, 61, 46, 0.6));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+/* ---- LOCATION ---- */
+.location-section { background: #fff; }
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  max-width: 900px;
+  margin: 0 auto;
+  align-items: start;
+}
+.location-map {
+  aspect-ratio: 16/10;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #e1f0e8, #b6d8c0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.location-map::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(92, 61, 46, 0.04) 40px, rgba(92, 61, 46, 0.04) 41px),
+    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(92, 61, 46, 0.04) 40px, rgba(92, 61, 46, 0.04) 41px);
+}
+.map-pin {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.map-pin .pin-icon { font-size: 2.5rem; animation: bounce 2s ease infinite; }
+.map-pin p { font-weight: 800; font-size: 0.85rem; margin-top: 4px; background: #fff; padding: 6px 14px; border-radius: 99px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.location-details h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  margin-bottom: 24px;
+}
+.detail-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+.detail-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--cream);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.detail-item strong { display: block; margin-bottom: 2px; }
+.detail-item span { color: var(--brown-light); font-size: 0.9rem; line-height: 1.5; }
+
+/* ---- CTA BANNER ---- */
+.cta-banner {
+  background: linear-gradient(135deg, var(--pink) 0%, #d63976 100%);
+  padding: 64px 24px;
+  text-align: center;
+  color: #fff;
+}
+.cta-banner h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 12px;
+}
+.cta-banner p { opacity: 0.9; margin-bottom: 28px; font-size: 1.1rem; }
+.btn-cta-white {
+  background: #fff;
+  color: var(--pink);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* ---- FOOTER ---- */
+footer {
+  background: var(--brown);
+  color: var(--cream);
+  padding: 48px 24px 24px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+  max-width: 900px;
+  margin: 0 auto 36px;
+}
+.footer-brand h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+.footer-brand p { opacity: 0.7; line-height: 1.6; font-size: 0.9rem; }
+.footer-col h4 { font-weight: 800; margin-bottom: 16px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.footer-col a { display: block; color: var(--cream); opacity: 0.7; text-decoration: none; padding: 4px 0; font-size: 0.9rem; transition: opacity 0.2s; }
+.footer-col a:hover { opacity: 1; }
+.footer-bottom {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid rgba(254, 249, 239, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  opacity: 0.5;
+}
+.footer-socials { display: flex; gap: 16px; font-size: 1.2rem; }
+.footer-socials a { color: var(--cream); text-decoration: none; transition: opacity 0.2s; opacity: 0.7; }
+.footer-socials a:hover { opacity: 1; }
+
+/* ---- MOBILE ---- */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-toggle { display: block; }
+  nav.open .nav-links {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    padding: 24px;
+    gap: 16px;
+    border-bottom: 1px solid var(--cream-dark);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+  .hero { min-height: auto; padding: 100px 20px 60px; }
+  .hero h1 { font-size: 2.8rem; }
+  .order-grid, .about-content, .location-grid, .footer-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+  .gallery-item:nth-child(1) { grid-row: span 1; }
+  .gallery-item:nth-child(5) { grid-column: span 1; }
+  .form-row { grid-template-columns: 1fr; }
+  .about-image { max-height: 300px; }
+  .about-stat-row { gap: 24px; }
+  section { padding: 60px 20px; }
+  .footer-grid { gap: 32px; }
+}
+
+@media (max-width: 480px) {
+  .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .menu-card { padding: 24px 16px; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .btn { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Mockup Banner -->
+<div class="mockup-banner">
+  Preview mockup — designed for <span>The Buccaneer</span> by a local web developer
+</div>
+
+<!-- Navigation -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <span class="skull">🏴‍☠️</span> The Buccaneer
+  </a>
+  <button class="mobile-toggle" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#flavors">Flavors</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#location">Visit</a></li>
+    <li><a href="#order" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg-icons">
+    <span>🍦</span><span>🍬</span><span>🍫</span><span>🍨</span><span>🍭</span><span>🧁</span>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">Avalon's Original Ice Cream Shop</div>
+    <h1>The <span class="accent">Buccaneer</span></h1>
+    <p class="hero-tagline">Ice Cream & Candies</p>
+    <p class="hero-sub">Avalon's Sweetest Tradition Since 1968</p>
+    <div class="hero-buttons">
+      <a href="#order" class="btn btn-primary">🍦 Order for Pickup</a>
+      <a href="#menu" class="btn btn-secondary">View Our Menu</a>
+    </div>
+    <div class="hero-social-proof">
+      <span class="stars">★★★★★</span>
+      <p>Loved by three generations of families</p>
+    </div>
+  </div>
+</section>
+
+<!-- Menu Section -->
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <span class="section-label">Our Menu</span>
+    <h2>Something Sweet for Everyone</h2>
+    <p>From our legendary homemade ice cream to hand-pulled fudge, every treat is made with love.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <span class="emoji">🍦</span>
+      <h3>Homemade Ice Cream</h3>
+      <p>Over 40 rotating flavors made fresh daily in small batches</p>
+    </div>
+    <div class="menu-card">
+      <span class="emoji">🍫</span>
+      <h3>Hand-Made Fudge</h3>
+      <p>Rich, creamy fudge crafted from our original recipes</p>
+    </div>
+    <div class="menu-card">
+      <span class="emoji">🍬</span>
+      <h3>Candy & Sweets</h3>
+      <p>Old-fashioned candy shop with all your favorites</p>
+    </div>
+    <div class="menu-card">
+      <span class="emoji">🥤</span>
+      <h3>Milkshakes</h3>
+      <p>Thick, creamy shakes blended with real ice cream</p>
+    </div>
+    <div class="menu-card">
+      <span class="emoji">🍨</span>
+      <h3>Sundaes</h3>
+      <p>Piled high with toppings, whipped cream, and a cherry on top</p>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Flavors -->
+<section class="flavors-section" id="flavors">
+  <div class="section-header">
+    <span class="section-label">Fan Favorites</span>
+    <h2>This Week's Flavors</h2>
+    <p>Always rotating, always delicious. Swipe to explore.</p>
+  </div>
+  <div class="flavors-scroll">
+    <div class="flavor-chip">
+      <div class="flavor-dot" style="background: linear-gradient(135deg, #f5e6d3, #d4a24e);"></div>
+      <div><h4>Salted Caramel Pretzel</h4><span>Fan Favorite</span></div>
+    </div>
+    <div class="flavor-chip">
+      <div class="flavor-dot" style="background: linear-gradient(135deg, #fce4ec, #e8508a);"></div>
+      <div><h4>Strawberry Cheesecake</h4><span>Seasonal</span></div>
+    </div>
+    <div class="flavor-chip">
+      <div class="flavor-dot" style="background: linear-gradient(135deg, #e8f5e9, #4ade80);"></div>
+      <div><h4>Mint Chocolate Chip</h4><span>Classic</span></div>
+    </div>
+    <div class="flavor-chip">
+      <div class="flavor-dot" style="background: linear-gradient(135deg, #5c3d2e, #3d261c);"></div>
+      <div><h4>Double Chocolate Brownie</h4><span>Indulgent</span></div>
+    </div>
+    <div class="flavor-chip">
+      <div class="flavor-dot" style="background: linear-gradient(135deg, #fff9c4, #f9e58c);"></div>
+      <div><h4>Banana Pudding</h4><span>New!</span></div>
+    </div>
+    <div class="flavor-chip">
+      <div class="flavor-dot" style="background: linear-gradient(135deg, #e1bee7, #9c27b0);"></div>
+      <div><h4>Wild Blueberry</h4><span>Seasonal</span></div>
+    </div>
+    <div class="flavor-chip">
+      <div class="flavor-dot" style="background: linear-gradient(135deg, #ffe0b2, #ff9800);"></div>
+      <div><h4>Mango Sorbet</h4><span>Dairy Free</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Order Section -->
+<section class="order-section" id="order">
+  <div class="section-header">
+    <span class="section-label">Skip the Line</span>
+    <h2>Order Online for Pickup</h2>
+    <p>Place your order ahead and have it ready when you arrive. No more melting in line!</p>
+  </div>
+  <div class="order-grid">
+    <div class="order-info">
+      <h3>How It Works</h3>
+      <p>Order your favorite treats from The Buccaneer and pick them up at the counter, fresh and ready to enjoy.</p>
+      <ul class="order-perks">
+        <li>Order anytime, pick up when ready</li>
+        <li>Full menu available online</li>
+        <li>Pay when you pick up</li>
+        <li>Family-sized orders welcome</li>
+        <li>Call us for custom cake orders</li>
+      </ul>
+    </div>
+    <div class="order-form-card">
+      <form onsubmit="return false;">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Captain Jack">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="(609) 555-0123">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pickup-date">Pickup Date</label>
+            <input type="date" id="pickup-date">
+          </div>
+          <div class="form-group">
+            <label for="pickup-time">Pickup Time</label>
+            <select id="pickup-time">
+              <option value="">Select a time</option>
+              <option>11:00 AM</option>
+              <option>11:30 AM</option>
+              <option>12:00 PM</option>
+              <option>12:30 PM</option>
+              <option>1:00 PM</option>
+              <option>1:30 PM</option>
+              <option>2:00 PM</option>
+              <option>2:30 PM</option>
+              <option>3:00 PM</option>
+              <option>3:30 PM</option>
+              <option>4:00 PM</option>
+              <option>4:30 PM</option>
+              <option>5:00 PM</option>
+              <option>6:00 PM</option>
+              <option>7:00 PM</option>
+              <option>8:00 PM</option>
+              <option>9:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="requests">Your Order / Special Requests</label>
+          <textarea id="requests" placeholder="e.g. 2 scoops Salted Caramel in a waffle cone, 1 pint Mint Chip, a box of fudge..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-order">🍦 Place Pickup Order</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section" id="about">
+  <div class="section-header">
+    <span class="section-label">Our Story</span>
+    <h2>Three Generations of Sweet Memories</h2>
+  </div>
+  <div class="about-content">
+    <div class="about-image"></div>
+    <div class="about-text">
+      <h3>A Boardwalk Tradition Like No Other</h3>
+      <p>Since 1968, The Buccaneer has been the heart of summer in Avalon. What started as a small ice cream stand on Dune Drive has become the place where families return year after year, generation after generation.</p>
+      <p>For over half a century, the sight of that pirate flag has meant one thing: the best homemade ice cream on the Jersey Shore. Kids who visited in the '70s now bring their grandchildren, and the smiles are exactly the same.</p>
+      <p>Every scoop, every piece of fudge, every bag of saltwater taffy is a piece of that Avalon magic — the kind of memory that tastes like summer itself.</p>
+      <div class="about-stat-row">
+        <div class="about-stat">
+          <div class="num">56+</div>
+          <div class="label">Years Scooping</div>
+        </div>
+        <div class="about-stat">
+          <div class="num">40+</div>
+          <div class="label">Flavors Daily</div>
+        </div>
+        <div class="about-stat">
+          <div class="num">3</div>
+          <div class="label">Generations</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery-section" id="gallery">
+  <div class="section-header">
+    <span class="section-label">@TheBuccaneerAvalon</span>
+    <h2>Scoops & Smiles</h2>
+    <p>Follow us for daily flavor updates and beachside treats.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item"><div class="gallery-overlay">Fresh scoops daily</div></div>
+    <div class="gallery-item"><div class="gallery-overlay">Waffle cones</div></div>
+    <div class="gallery-item"><div class="gallery-overlay">Handmade fudge</div></div>
+    <div class="gallery-item"><div class="gallery-overlay">Shakes & malts</div></div>
+    <div class="gallery-item"><div class="gallery-overlay">Avalon summers</div></div>
+    <div class="gallery-item"><div class="gallery-overlay">Candy shop</div></div>
+  </div>
+</section>
+
+<!-- Location Section -->
+<section class="location-section" id="location">
+  <div class="section-header">
+    <span class="section-label">Find Us</span>
+    <h2>Come Visit!</h2>
+    <p>We're right on Dune Drive, you can't miss us. Look for the pirate flag.</p>
+  </div>
+  <div class="location-grid">
+    <div class="location-map">
+      <div class="map-pin">
+        <div class="pin-icon">📍</div>
+        <p>The Buccaneer</p>
+      </div>
+    </div>
+    <div class="location-details">
+      <h3>Visit The Buccaneer</h3>
+      <div class="detail-item">
+        <div class="detail-icon">📍</div>
+        <div>
+          <strong>Address</strong>
+          <span>2659 Dune Drive<br>Avalon, NJ 08202</span>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-icon">🕐</div>
+        <div>
+          <strong>Summer Hours</strong>
+          <span>Daily: 11:00 AM – 10:00 PM<br>Extended hours weekends & holidays</span>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-icon">📞</div>
+        <div>
+          <strong>Phone</strong>
+          <span>(609) 967-3826</span>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-icon">🅿️</div>
+        <div>
+          <strong>Parking</strong>
+          <span>Street parking available along Dune Drive</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="cta-banner">
+  <h2>Ready for the Best Ice Cream in Avalon?</h2>
+  <p>Skip the line. Order online and pick up your favorites.</p>
+  <a href="#order" class="btn btn-cta-white">🍦 Order for Pickup</a>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🏴‍☠️ The Buccaneer</h3>
+      <p>Serving Avalon's sweetest memories since 1968. Homemade ice cream, hand-pulled fudge, old-fashioned candy, and smiles that last a lifetime.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#menu">Menu</a>
+      <a href="#flavors">Today's Flavors</a>
+      <a href="#order">Order Online</a>
+      <a href="#about">Our Story</a>
+      <a href="#location">Find Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">Google Reviews</a>
+      <a href="#">Yelp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 The Buccaneer Ice Cream & Candies. All rights reserved.</span>
+    <div class="footer-socials">
+      <a href="#" title="Facebook">f</a>
+      <a href="#" title="Instagram">ig</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

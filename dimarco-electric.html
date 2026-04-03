@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DiMarco Electric — Ocean City, NJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy: #1e3a5f;
+  --navy-dark: #152c47;
+  --navy-darker: #0f2035;
+  --white: #ffffff;
+  --gold: #d4af37;
+  --gold-light: #e8c849;
+  --light-blue: #93c5fd;
+  --text-light: #94a3b8;
+  --bg-light: #f8fafc;
+}
+body { font-family: 'Inter', sans-serif; color: var(--navy); background: var(--white); overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+
+.preview-banner {
+  background: linear-gradient(90deg, var(--navy), var(--navy-dark));
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 5%;
+  background: rgba(30,58,95,0.98);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 37px;
+  z-index: 999;
+}
+.nav-logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800; color: white; }
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.7); transition: color 0.3s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.nav-phone { color: var(--gold); font-weight: 700; font-size: 15px; }
+.nav-cta {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+.mobile-menu { display: none; cursor: pointer; font-size: 26px; color: white; }
+
+/* Hero */
+.hero {
+  min-height: 95vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+  padding: 80px 5%;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(212,175,55,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(147,197,253,0.05) 0%, transparent 50%);
+}
+.hero-content { position: relative; z-index: 1; max-width: 800px; }
+
+/* Gold Award Badge */
+.award-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.05));
+  border: 1px solid rgba(212,175,55,0.3);
+  padding: 12px 24px;
+  border-radius: 60px;
+  margin-bottom: 28px;
+  animation: glow 3s ease-in-out infinite;
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(212,175,55,0.1); }
+  50% { box-shadow: 0 0 40px rgba(212,175,55,0.2); }
+}
+.badge-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.badge-text { text-align: left; }
+.badge-text strong { display: block; color: var(--gold); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; }
+.badge-text span { font-size: 11px; color: rgba(255,255,255,0.6); letter-spacing: 0.5px; }
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 7vw, 68px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: white;
+  margin-bottom: 20px;
+}
+.hero h1 .gold { color: var(--gold); }
+.hero p { font-size: 18px; color: var(--text-light); line-height: 1.7; margin-bottom: 36px; max-width: 600px; margin-left: auto; margin-right: auto; }
+.hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 16px 36px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 15px;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,175,55,0.3); }
+.btn-outline {
+  background: transparent;
+  color: white;
+  padding: 16px 36px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  border: 2px solid rgba(255,255,255,0.2);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+/* Sections */
+section { padding: 80px 5%; }
+.section-navy { background: var(--navy); color: white; }
+.section-light { background: var(--bg-light); }
+.section-title { text-align: center; margin-bottom: 50px; }
+.section-title h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.section-title p { color: var(--text-light); font-size: 16px; max-width: 500px; margin: 0 auto; }
+.accent-line { width: 50px; height: 3px; background: var(--gold); margin: 14px auto 0; border-radius: 2px; }
+
+/* Services */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.svc-card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px 28px;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: all 0.4s;
+  position: relative;
+}
+.svc-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+.svc-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(30,58,95,0.08), rgba(30,58,95,0.04));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+.svc-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.svc-card p { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+
+/* Awards Section */
+.awards {
+  background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.awards::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(212,175,55,0.08), transparent 70%);
+}
+.awards-content { position: relative; z-index: 1; }
+.award-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  margin: 0 auto 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 60px rgba(212,175,55,0.3);
+}
+.award-large .trophy { font-size: 36px; }
+.award-large .year { font-size: 14px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+.awards h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  color: white;
+  margin-bottom: 12px;
+}
+.awards h2 .gold { color: var(--gold); }
+.awards > .awards-content > p { color: var(--text-light); font-size: 16px; max-width: 550px; margin: 0 auto 32px; line-height: 1.7; }
+.trust-badges {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+.trust-badge { text-align: center; }
+.trust-badge h3 { color: var(--gold); font-size: 28px; font-weight: 800; }
+.trust-badge p { color: var(--text-light); font-size: 13px; margin-top: 4px; }
+
+/* Form */
+.estimate-form {
+  max-width: 700px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.1);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s;
+  background: var(--bg-light);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--navy); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-submit { grid-column: 1 / -1; text-align: center; margin-top: 8px; }
+.form-submit button {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 16px 48px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.form-submit button:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212,175,55,0.3); }
+
+/* Service Area */
+.area-section { background: var(--navy); }
+.area-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.area-pill {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.8);
+  transition: all 0.3s;
+}
+.area-pill:hover { background: rgba(212,175,55,0.1); border-color: rgba(212,175,55,0.3); color: var(--gold); }
+
+/* Testimonials */
+.test-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.test-card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.test-stars { color: var(--gold); font-size: 18px; margin-bottom: 16px; letter-spacing: 2px; }
+.test-card p { font-size: 15px; color: var(--text-light); line-height: 1.7; font-style: italic; margin-bottom: 16px; }
+.test-author { font-size: 14px; font-weight: 700; }
+
+/* License */
+.license-section {
+  background: var(--bg-light);
+  text-align: center;
+}
+.license-badges {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.license-badge {
+  background: white;
+  padding: 20px 32px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.06);
+  text-align: center;
+}
+.license-badge h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.license-badge p { font-size: 13px; color: var(--text-light); }
+
+/* Footer */
+footer {
+  background: var(--navy-darker);
+  padding: 60px 5% 30px;
+  color: white;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto 40px;
+}
+.footer-brand h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 800; margin-bottom: 12px; }
+.footer-brand h3 span { color: var(--gold); }
+.footer-brand p { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+.footer-col h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); margin-bottom: 16px; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a { font-size: 14px; color: var(--text-light); transition: color 0.3s; }
+.footer-col a:hover { color: white; }
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+}
+.footer-license { margin-top: 6px; font-size: 12px; color: rgba(255,255,255,0.2); }
+
+@media (max-width: 768px) {
+  .nav-links, .nav-right { display: none; }
+  .mobile-menu { display: block; }
+  .form-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  section { padding: 60px 5%; }
+  .trust-badges { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="preview-banner">Preview mockup — designed for DiMarco Electric by Nick Eisele</div>
+
+<nav>
+  <div class="nav-logo">DiMarco <span>Electric</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#estimate">Free Estimate</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:6093991234" class="nav-phone">&#9742; (609) 399-1234</a>
+    <a href="#estimate" class="nav-cta">Schedule Service</a>
+  </div>
+  <div class="mobile-menu">&#9776;</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="award-badge">
+      <div class="badge-icon">&#9733;</div>
+      <div class="badge-text">
+        <strong>Best of the Press GOLD</strong>
+        <span>Voted #1 Electrician &mdash; 2019</span>
+      </div>
+    </div>
+    <h1>Award-Winning <span class="gold">Electrical Service</span> in Ocean City</h1>
+    <p>Trusted by homeowners and businesses across the Jersey Shore. Premium electrical work backed by an award-winning reputation.</p>
+    <div class="hero-btns">
+      <a href="#estimate" class="btn-gold">Schedule Service &#8594;</a>
+      <a href="tel:6093991234" class="btn-outline">&#9742; Call Now</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-light" id="services">
+  <div class="section-title fade-in">
+    <h2>Our Services</h2>
+    <p>Premium electrical solutions for every need</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#127968;</div>
+      <h3>Residential</h3>
+      <p>Complete home electrical services from wiring and outlets to whole-house rewiring and smart home integration.</p>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#127970;</div>
+      <h3>Commercial</h3>
+      <p>Office, retail, and restaurant electrical systems designed for reliability and code compliance.</p>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#127959;</div>
+      <h3>New Construction</h3>
+      <p>Full electrical installation for new builds. We work with builders and architects from blueprint to breaker.</p>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#128295;</div>
+      <h3>Renovations</h3>
+      <p>Upgrading or remodeling? We handle all the electrical for kitchen, bath, and whole-home renovations.</p>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#128680;</div>
+      <h3>Emergency Service</h3>
+      <p>Electrical emergencies don't wait. Neither do we. Fast response when you need it most.</p>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-icon">&#128269;</div>
+      <h3>Inspection</h3>
+      <p>Comprehensive electrical inspections for home sales, insurance, and code compliance verification.</p>
+    </div>
+  </div>
+</section>
+
+<section class="awards" id="awards">
+  <div class="awards-content fade-in">
+    <div class="award-large">
+      <div class="trophy">&#127942;</div>
+      <div class="year">2019</div>
+    </div>
+    <h2>Voted <span class="gold">GOLD</span><br>Best of the Press</h2>
+    <p>DiMarco Electric was honored with the Gold award for Best Electrician in the prestigious Best of the Press readers' poll, recognizing our commitment to quality, reliability, and customer satisfaction.</p>
+    <div class="trust-badges">
+      <div class="trust-badge">
+        <h3>GOLD</h3>
+        <p>Best of the Press</p>
+      </div>
+      <div class="trust-badge">
+        <h3>30+</h3>
+        <p>Years Experience</p>
+      </div>
+      <div class="trust-badge">
+        <h3>5,000+</h3>
+        <p>Jobs Completed</p>
+      </div>
+      <div class="trust-badge">
+        <h3>100%</h3>
+        <p>Licensed & Insured</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="estimate">
+  <div class="section-title fade-in">
+    <h2>Get a Free Estimate</h2>
+    <p>Tell us about your project and we'll provide a detailed quote</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="estimate-form fade-in">
+    <form class="form-grid" onsubmit="return false;">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="(609) 555-1234">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>Residential Electrical</option>
+          <option>Commercial Electrical</option>
+          <option>New Construction</option>
+          <option>Renovation</option>
+          <option>Emergency Service</option>
+          <option>Electrical Inspection</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Project Description</label>
+        <textarea placeholder="Tell us about your electrical needs..."></textarea>
+      </div>
+      <div class="form-submit">
+        <button type="submit">Request Free Estimate</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="area-section section-navy">
+  <div class="section-title fade-in">
+    <h2 style="color:white;">Service Area</h2>
+    <p>Serving the Jersey Shore and surrounding communities</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="area-pills fade-in">
+    <span class="area-pill">Ocean City</span>
+    <span class="area-pill">Somers Point</span>
+    <span class="area-pill">Linwood</span>
+    <span class="area-pill">Northfield</span>
+    <span class="area-pill">Egg Harbor Township</span>
+    <span class="area-pill">Margate</span>
+    <span class="area-pill">Longport</span>
+    <span class="area-pill">Sea Isle City</span>
+  </div>
+</section>
+
+<section class="section-light">
+  <div class="section-title fade-in">
+    <h2>Client Testimonials</h2>
+    <p>Why homeowners trust DiMarco Electric</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="test-grid">
+    <div class="test-card fade-in">
+      <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"DiMarco Electric completely rewired our 1960s shore home. The work was meticulous, the price was fair, and they cleaned up every day before leaving. True professionals."</p>
+      <div class="test-author">- Anthony P., Ocean City</div>
+    </div>
+    <div class="test-card fade-in">
+      <div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>"We've used DiMarco for three renovation projects now. They're always on time, communicate clearly, and their work passes inspection the first time. There's a reason they won Best of the Press."</p>
+      <div class="test-author">- Jennifer L., Margate</div>
+    </div>
+  </div>
+</section>
+
+<section class="license-section" id="contact">
+  <div class="section-title fade-in">
+    <h2>Licensed & Insured</h2>
+    <p>Your guarantee of quality and professionalism</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="license-badges fade-in">
+    <div class="license-badge">
+      <h3>NJ License #1600900</h3>
+      <p>Licensed Electrical Contractor</p>
+    </div>
+    <div class="license-badge">
+      <h3>Fully Insured</h3>
+      <p>General Liability & Workers' Comp</p>
+    </div>
+    <div class="license-badge">
+      <h3>Best of the Press GOLD</h3>
+      <p>Award-Winning Service</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>DiMarco <span>Electric</span></h3>
+      <p>Award-winning electrical contractor serving Ocean City and the Jersey Shore. Voted Gold, Best of the Press 2019.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Residential</a></li>
+        <li><a href="#">Commercial</a></li>
+        <li><a href="#">New Construction</a></li>
+        <li><a href="#">Emergency</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:6093991234">(609) 399-1234</a></li>
+        <li><a href="#">Ocean City, NJ</a></li>
+        <li><a href="#">NJ Lic #1600900</a></li>
+        <li><a href="#">Free Estimates</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 DiMarco Electric. All rights reserved.
+    <div class="footer-license">NJ Electrical Contractor License #1600900 | Fully Bonded & Insured</div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

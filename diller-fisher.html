@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diller Fisher Realtors | Stone Harbor & Avalon, NJ Since 1927</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #0c2340;
+  --white: #ffffff;
+  --sand: #d4b896;
+  --seafoam: #88c9bf;
+  --navy-light: #1a3a5c;
+  --gray: #f5f5f5;
+  --text-light: #5a6a7a;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--navy);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mockup-banner {
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+.mockup-banner span { color: var(--seafoam); }
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(12, 35, 64, 0.06);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 500;
+  font-size: 0.88rem;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--seafoam); }
+.nav-cta {
+  background: var(--navy);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--navy-light); }
+.hamburger { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--navy); }
+
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: block; }
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- HERO ---- */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1d4e6e 100%);
+  color: var(--white);
+  padding: 120px 24px 100px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at 20% 90%, rgba(136, 201, 191, 0.15) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 10%, rgba(212, 184, 150, 0.1) 0%, transparent 50%);
+}
+.hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+.hero-badge {
+  display: inline-block;
+  background: rgba(136, 201, 191, 0.15);
+  border: 1px solid rgba(136, 201, 191, 0.4);
+  color: var(--seafoam);
+  padding: 6px 20px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.hero p {
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  opacity: 0.85;
+  margin-bottom: 40px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+}
+.hero-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--seafoam);
+  color: var(--navy);
+  padding: 16px 36px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  border: 2px solid var(--seafoam);
+}
+.btn-primary:hover { background: #6fbfb3; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(136, 201, 191, 0.3); }
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  padding: 16px 36px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  border: 2px solid var(--sand);
+}
+.btn-secondary:hover { background: var(--sand); color: var(--navy); transform: translateY(-2px); }
+
+/* ---- SECTIONS ---- */
+section { padding: 80px 24px; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  display: inline-block;
+  color: var(--seafoam);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-light);
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+/* ---- SEARCH ---- */
+.search-section { background: var(--gray); }
+.search-bar {
+  background: white;
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-top: 36px;
+  box-shadow: 0 4px 24px rgba(12, 35, 64, 0.06);
+  border: 1px solid rgba(12, 35, 64, 0.06);
+}
+.search-toggle {
+  display: flex;
+  gap: 0;
+  margin-bottom: 20px;
+  background: var(--gray);
+  border-radius: 8px;
+  padding: 4px;
+  max-width: 200px;
+}
+.toggle-btn {
+  flex: 1;
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-light);
+  font-family: 'Inter', sans-serif;
+}
+.toggle-btn.active { background: var(--navy); color: white; }
+.search-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+.search-field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.search-field select, .search-field input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(12, 35, 64, 0.12);
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: var(--navy);
+  background: var(--gray);
+  appearance: none;
+}
+.search-btn {
+  background: var(--navy);
+  color: white;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+  white-space: nowrap;
+}
+.search-btn:hover { background: var(--navy-light); }
+
+@media (max-width: 768px) {
+  .search-fields { grid-template-columns: 1fr; }
+}
+
+/* ---- PROPERTIES ---- */
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+.property-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s;
+  border: 1px solid rgba(12, 35, 64, 0.06);
+}
+.property-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(12, 35, 64, 0.1); }
+.property-image {
+  aspect-ratio: 16/10;
+  background: linear-gradient(135deg, var(--navy-light), var(--seafoam));
+  position: relative;
+}
+.property-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--navy);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.property-info { padding: 20px; }
+.property-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.property-address { color: var(--text-light); font-size: 0.9rem; margin-bottom: 12px; }
+.property-specs { display: flex; gap: 16px; }
+.property-spec { font-size: 0.82rem; color: var(--text-light); font-weight: 500; }
+
+@media (max-width: 768px) {
+  .properties-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- RENTALS ---- */
+.rentals-section {
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  color: white;
+  text-align: center;
+}
+.rentals-section .section-label { color: var(--sand); }
+.rentals-section .section-subtitle { color: rgba(255,255,255,0.7); margin: 0 auto 36px; }
+.rental-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 36px;
+}
+.rental-feature {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 32px 24px;
+}
+.rental-feature .icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+.rental-feature h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; margin-bottom: 8px; }
+.rental-feature p { font-size: 0.9rem; opacity: 0.7; line-height: 1.6; }
+
+@media (max-width: 768px) {
+  .rental-features { grid-template-columns: 1fr; }
+}
+
+/* ---- STATS ---- */
+.stats-section { text-align: center; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 48px;
+}
+.stat-item {
+  padding: 24px;
+}
+.stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .stat-number { font-size: 2.5rem; }
+}
+
+/* ---- ABOUT ---- */
+.about-section { background: var(--gray); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-top: 36px;
+}
+.about-image {
+  background: linear-gradient(135deg, var(--sand), var(--seafoam));
+  border-radius: 20px;
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(12, 35, 64, 0.2);
+  font-size: 3rem;
+}
+.about-text p {
+  color: var(--text-light);
+  line-height: 1.8;
+  margin-bottom: 16px;
+  font-size: 1.02rem;
+}
+
+@media (max-width: 768px) {
+  .about-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- CONTACT ---- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 36px;
+}
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.contact-form input, .contact-form textarea {
+  padding: 14px 16px;
+  border: 1px solid rgba(12, 35, 64, 0.12);
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  background: var(--gray);
+}
+.contact-form textarea { resize: vertical; min-height: 120px; }
+.contact-form button {
+  background: var(--navy);
+  color: white;
+  padding: 16px 36px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+  align-self: flex-start;
+}
+.contact-form button:hover { background: var(--navy-light); }
+.offices { display: flex; flex-direction: column; gap: 24px; }
+.office-card {
+  background: var(--gray);
+  border-radius: 12px;
+  padding: 24px;
+}
+.office-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+.office-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; }
+
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- FOOTER ---- */
+footer {
+  background: var(--navy);
+  color: var(--white);
+  padding: 48px 24px 24px;
+}
+.footer-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.footer-tagline { opacity: 0.5; font-size: 0.9rem; margin-bottom: 24px; }
+.footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; list-style: none; margin-bottom: 24px; }
+.footer-links a { color: var(--white); text-decoration: none; opacity: 0.6; font-size: 0.9rem; transition: opacity 0.2s; }
+.footer-links a:hover { opacity: 1; }
+.social-links { display: flex; gap: 16px; justify-content: center; margin-bottom: 32px; }
+.social-links a {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+.social-links a:hover { background: rgba(255,255,255,0.15); }
+.footer-divider { height: 1px; background: rgba(255,255,255,0.08); margin-bottom: 24px; }
+.footer-copy { font-size: 0.8rem; opacity: 0.4; }
+</style>
+</head>
+<body>
+
+<div class="mockup-banner">Preview mockup — designed for <span>Diller Fisher Realtors</span> by Nick Eisele</div>
+
+<nav>
+  <a href="#" class="nav-logo">Diller Fisher Realtors</a>
+  <ul class="nav-links">
+    <li><a href="#search">Search</a></li>
+    <li><a href="#properties">Properties</a></li>
+    <li><a href="#rentals">Rentals</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#search" class="nav-cta">Search Properties</a>
+  <button class="hamburger" aria-label="Menu">&#9776;</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Established 1927</div>
+    <h1>Diller Fisher Realtors</h1>
+    <p>Stone Harbor & Avalon Since 1927</p>
+    <div class="hero-ctas">
+      <a href="#search" class="btn-primary">Search Rentals</a>
+      <a href="#properties" class="btn-secondary">Browse Properties</a>
+    </div>
+  </div>
+</section>
+
+<section class="search-section" id="search">
+  <div class="section-inner fade-in">
+    <div class="section-label">Find Your Place</div>
+    <h2 class="section-title">Property Search</h2>
+    <p class="section-subtitle">Search our entire inventory of sales listings and vacation rentals across Stone Harbor and Avalon.</p>
+    <div class="search-bar">
+      <div class="search-toggle">
+        <button class="toggle-btn active">Buy</button>
+        <button class="toggle-btn">Rent</button>
+      </div>
+      <div class="search-fields">
+        <div class="search-field">
+          <label>Location</label>
+          <select>
+            <option>All Areas</option>
+            <option>Stone Harbor</option>
+            <option>Avalon</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Bedrooms</label>
+          <select>
+            <option>Any</option>
+            <option>2+</option>
+            <option>3+</option>
+            <option>4+</option>
+            <option>5+</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Max Price</label>
+          <select>
+            <option>No Max</option>
+            <option>$500,000</option>
+            <option>$1,000,000</option>
+            <option>$2,000,000</option>
+            <option>$3,000,000+</option>
+          </select>
+        </div>
+        <button class="search-btn">Search</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="properties">
+  <div class="section-inner fade-in">
+    <div class="section-label">Featured Listings</div>
+    <h2 class="section-title">Properties for Sale</h2>
+    <p class="section-subtitle">Hand-selected properties in Seven Mile Island's most sought-after neighborhoods.</p>
+    <div class="properties-grid">
+      <div class="property-card fade-in">
+        <div class="property-image" style="background: linear-gradient(135deg, #0c2340, #88c9bf);">
+          <span class="property-tag">For Sale</span>
+        </div>
+        <div class="property-info">
+          <div class="property-price">$2,495,000</div>
+          <div class="property-address">123 Ocean Drive, Stone Harbor</div>
+          <div class="property-specs">
+            <span class="property-spec">5 Bed</span>
+            <span class="property-spec">4 Bath</span>
+            <span class="property-spec">3,200 sqft</span>
+          </div>
+        </div>
+      </div>
+      <div class="property-card fade-in">
+        <div class="property-image" style="background: linear-gradient(135deg, #1a3a5c, #d4b896);">
+          <span class="property-tag">For Sale</span>
+        </div>
+        <div class="property-info">
+          <div class="property-price">$1,875,000</div>
+          <div class="property-address">456 Dune Road, Avalon</div>
+          <div class="property-specs">
+            <span class="property-spec">4 Bed</span>
+            <span class="property-spec">3 Bath</span>
+            <span class="property-spec">2,800 sqft</span>
+          </div>
+        </div>
+      </div>
+      <div class="property-card fade-in">
+        <div class="property-image" style="background: linear-gradient(135deg, #88c9bf, #0c2340);">
+          <span class="property-tag">New Listing</span>
+        </div>
+        <div class="property-info">
+          <div class="property-price">$3,250,000</div>
+          <div class="property-address">789 Bayfront Lane, Stone Harbor</div>
+          <div class="property-specs">
+            <span class="property-spec">6 Bed</span>
+            <span class="property-spec">5 Bath</span>
+            <span class="property-spec">4,100 sqft</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rentals-section" id="rentals">
+  <div class="section-inner fade-in">
+    <div class="section-label">Vacation Rentals</div>
+    <h2 class="section-title" style="color: white;">Your Perfect Shore Getaway</h2>
+    <p class="section-subtitle">From oceanfront estates to charming beach cottages, find the perfect vacation rental for your family.</p>
+    <div class="rental-features">
+      <div class="rental-feature fade-in">
+        <span class="icon">🏖️</span>
+        <h3>Beachfront Living</h3>
+        <p>Wake up to ocean views with direct beach access from our premier waterfront properties.</p>
+      </div>
+      <div class="rental-feature fade-in">
+        <span class="icon">👨‍👩‍👧‍👦</span>
+        <h3>Family-Friendly</h3>
+        <p>Spacious homes with all the amenities families need for the perfect shore vacation.</p>
+      </div>
+      <div class="rental-feature fade-in">
+        <span class="icon">🔑</span>
+        <h3>Full-Service</h3>
+        <p>From booking to check-out, our team handles every detail so you can focus on relaxing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="section-inner fade-in">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">97</div>
+        <div class="stat-label">Years of Service</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100s</div>
+        <div class="stat-label">Properties Managed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Premier Shore Locations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="section-inner fade-in">
+    <div class="section-label">Our Heritage</div>
+    <h2 class="section-title">Nearly a Century of Shore Expertise</h2>
+    <div class="about-grid">
+      <div class="about-image">📷</div>
+      <div class="about-text">
+        <p>Since 1927, Diller Fisher Realtors has been the trusted name in Stone Harbor and Avalon real estate. For nearly a century, we've helped families find their dream shore homes, whether for a summer week or a lifetime.</p>
+        <p>Our deep roots in the community give us unmatched local knowledge. We know every street, every neighborhood, and every nuance of Seven Mile Island real estate. That expertise, combined with genuine care for our clients, is why families return to us generation after generation.</p>
+        <p>With offices in both Stone Harbor and Avalon, we offer comprehensive coverage of the island's most desirable properties, from oceanfront estates to bayfront retreats.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner fade-in">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-subtitle">Whether buying, selling, or renting, our team is here to help you find exactly what you're looking for.</p>
+    <div class="contact-grid">
+      <form class="contact-form">
+        <input type="text" placeholder="Full Name" />
+        <input type="email" placeholder="Email Address" />
+        <input type="tel" placeholder="Phone Number" />
+        <select>
+          <option>I'm interested in...</option>
+          <option>Buying a Property</option>
+          <option>Selling a Property</option>
+          <option>Vacation Rentals</option>
+          <option>Other</option>
+        </select>
+        <textarea placeholder="Tell us what you're looking for..."></textarea>
+        <button type="button">Send Message</button>
+      </form>
+      <div class="offices">
+        <div class="office-card">
+          <h3>Stone Harbor Office</h3>
+          <p>Stone Harbor, NJ 08247<br>Open Daily During Season</p>
+        </div>
+        <div class="office-card">
+          <h3>Avalon Office</h3>
+          <p>Avalon, NJ 08202<br>Open Daily During Season</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Diller Fisher Realtors</div>
+    <p class="footer-tagline">Stone Harbor & Avalon Since 1927</p>
+    <ul class="footer-links">
+      <li><a href="#search">Search</a></li>
+      <li><a href="#properties">Properties</a></li>
+      <li><a href="#rentals">Rentals</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="social-links">
+      <a href="#">f</a>
+      <a href="#">in</a>
+      <a href="#">ig</a>
+    </div>
+    <div class="footer-divider"></div>
+    <p class="footer-copy">&copy; 2025 Diller Fisher Realtors. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+document.querySelectorAll('.toggle-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>

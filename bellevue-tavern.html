@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bellevue Tavern | Cape May Court House, NJ Since 1905</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --brown: #3d2b1f;
+  --cream: #faf6f0;
+  --red: #8b2500;
+  --gold: #c9a227;
+  --brown-light: #5c4033;
+  --cream-dark: #f0e8db;
+  --red-light: #a83a1a;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--cream);
+  color: var(--brown);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- BANNER ---- */
+.mockup-banner {
+  background: var(--brown);
+  color: var(--cream);
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+.mockup-banner span { color: var(--gold); }
+
+/* ---- NAV ---- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 246, 240, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(61, 43, 31, 0.08);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--brown);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--brown);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--red); }
+.nav-cta {
+  background: var(--red);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--red-light); }
+.hamburger { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--brown); }
+
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: block; }
+}
+
+/* ---- ANIMATIONS ---- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- HERO ---- */
+.hero {
+  background: linear-gradient(135deg, var(--brown) 0%, var(--brown-light) 50%, var(--red) 100%);
+  color: var(--cream);
+  padding: 120px 24px 100px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at 30% 20%, rgba(201, 162, 39, 0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 80%, rgba(139, 37, 0, 0.2) 0%, transparent 60%);
+}
+.hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+.hero-badge {
+  display: inline-block;
+  background: rgba(201, 162, 39, 0.2);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.hero p {
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  opacity: 0.9;
+  margin-bottom: 36px;
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+}
+.hero-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--red);
+  color: white;
+  padding: 16px 36px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.3s;
+  border: 2px solid var(--red);
+}
+.btn-primary:hover { background: var(--red-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(139, 37, 0, 0.3); }
+.btn-secondary {
+  background: transparent;
+  color: var(--cream);
+  padding: 16px 36px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.3s;
+  border: 2px solid var(--gold);
+}
+.btn-secondary:hover { background: var(--gold); color: var(--brown); transform: translateY(-2px); }
+
+/* ---- SECTION COMMON ---- */
+section { padding: 80px 24px; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  display: inline-block;
+  color: var(--red);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--brown-light);
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+/* ---- MENU ---- */
+.menu-section { background: var(--cream-dark); }
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+.menu-card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px 20px;
+  text-align: center;
+  transition: all 0.3s;
+  border: 1px solid rgba(61, 43, 31, 0.06);
+  cursor: pointer;
+}
+.menu-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(61, 43, 31, 0.1); }
+.menu-icon { font-size: 2.5rem; margin-bottom: 12px; display: block; }
+.menu-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 6px; }
+.menu-card p { font-size: 0.85rem; color: var(--brown-light); }
+
+/* ---- ORDER ---- */
+.order-section { background: var(--brown); color: var(--cream); text-align: center; }
+.order-section .section-label { color: var(--gold); }
+.order-section .section-subtitle { color: rgba(250, 246, 240, 0.7); margin: 0 auto 36px; }
+.order-box {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  border-radius: 20px;
+  padding: 48px 32px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.order-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+.order-box p { opacity: 0.7; margin-bottom: 28px; }
+.btn-gold {
+  background: var(--gold);
+  color: var(--brown);
+  padding: 16px 48px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: inline-block;
+  transition: all 0.3s;
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201, 162, 39, 0.4); }
+
+/* ---- RESERVATIONS ---- */
+.reservations-section { text-align: center; }
+.reservations-section .section-subtitle { margin: 0 auto 36px; }
+.resy-box {
+  background: white;
+  border: 2px solid var(--red);
+  border-radius: 20px;
+  padding: 48px 32px;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+.resy-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+}
+.resy-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+.resy-box p { color: var(--brown-light); margin-bottom: 28px; }
+.btn-red {
+  background: var(--red);
+  color: white;
+  padding: 16px 48px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: inline-block;
+  transition: all 0.3s;
+}
+.btn-red:hover { background: var(--red-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(139, 37, 0, 0.2); }
+
+/* ---- ABOUT ---- */
+.about-section { background: var(--cream-dark); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-top: 36px;
+}
+.about-image {
+  background: linear-gradient(135deg, var(--brown), var(--red));
+  border-radius: 20px;
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.3);
+  font-size: 3rem;
+}
+.about-text p {
+  color: var(--brown-light);
+  line-height: 1.8;
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+}
+.about-text p:first-child::first-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  float: left;
+  margin-right: 8px;
+  line-height: 1;
+  color: var(--red);
+}
+
+@media (max-width: 768px) {
+  .about-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- HOURS ---- */
+.hours-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 36px;
+}
+.hours-card {
+  background: white;
+  border-radius: 16px;
+  padding: 36px;
+  border: 1px solid rgba(61, 43, 31, 0.06);
+}
+.hours-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--gold);
+}
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(61, 43, 31, 0.06);
+}
+.hours-row:last-child { border-bottom: none; }
+.hours-day { font-weight: 600; }
+.hours-time { color: var(--brown-light); }
+.map-placeholder {
+  background: linear-gradient(135deg, var(--cream-dark), #d5cfc5);
+  border-radius: 16px;
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--brown-light);
+}
+.map-placeholder .pin { font-size: 2.5rem; }
+.map-placeholder p { font-size: 0.9rem; }
+
+@media (max-width: 768px) {
+  .hours-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- FOOTER ---- */
+footer {
+  background: var(--brown);
+  color: var(--cream);
+  padding: 48px 24px 24px;
+  text-align: center;
+}
+.footer-inner { max-width: 1100px; margin: 0 auto; }
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.footer-tagline { opacity: 0.6; font-size: 0.9rem; margin-bottom: 24px; }
+.footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; list-style: none; margin-bottom: 32px; }
+.footer-links a { color: var(--cream); text-decoration: none; opacity: 0.7; font-size: 0.9rem; transition: opacity 0.2s; }
+.footer-links a:hover { opacity: 1; }
+.footer-divider { height: 1px; background: rgba(250, 246, 240, 0.1); margin-bottom: 24px; }
+.footer-copy { font-size: 0.8rem; opacity: 0.4; }
+</style>
+</head>
+<body>
+
+<div class="mockup-banner">Preview mockup — designed for <span>The Bellevue Tavern</span> by Nick Eisele</div>
+
+<nav>
+  <a href="#" class="nav-logo">The Bellevue Tavern</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#reservations">Reservations</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#hours">Hours</a></li>
+  </ul>
+  <a href="#order" class="nav-cta">Order Online</a>
+  <button class="hamburger" aria-label="Menu">&#9776;</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Est. 1905</div>
+    <h1>The Bellevue Tavern</h1>
+    <p>A Cape May Court House Institution Since 1905</p>
+    <div class="hero-ctas">
+      <a href="#order" class="btn-primary">Order Online</a>
+      <a href="#reservations" class="btn-secondary">Make a Reservation</a>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="section-inner fade-in">
+    <div class="section-label">Our Menu</div>
+    <h2 class="section-title">Something for Everyone</h2>
+    <p class="section-subtitle">From classic tavern favorites to fresh-off-the-boat seafood, crafted with care for over a century.</p>
+    <div class="menu-grid">
+      <div class="menu-card fade-in">
+        <span class="menu-icon">🧀</span>
+        <h3>Appetizers</h3>
+        <p>Shareable starters & bar bites</p>
+      </div>
+      <div class="menu-card fade-in">
+        <span class="menu-icon">🍔</span>
+        <h3>Burgers</h3>
+        <p>Hand-crafted & chargrilled</p>
+      </div>
+      <div class="menu-card fade-in">
+        <span class="menu-icon">🦞</span>
+        <h3>Seafood</h3>
+        <p>Fresh catches daily</p>
+      </div>
+      <div class="menu-card fade-in">
+        <span class="menu-icon">🥩</span>
+        <h3>Steaks</h3>
+        <p>Prime cuts, perfectly done</p>
+      </div>
+      <div class="menu-card fade-in">
+        <span class="menu-icon">🍰</span>
+        <h3>Desserts</h3>
+        <p>Homestyle sweet endings</p>
+      </div>
+      <div class="menu-card fade-in">
+        <span class="menu-icon">🍸</span>
+        <h3>Drinks</h3>
+        <p>Craft cocktails & cold drafts</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="order-section" id="order">
+  <div class="section-inner fade-in">
+    <div class="section-label">Takeout & Delivery</div>
+    <h2 class="section-title" style="color: var(--cream);">Order Online</h2>
+    <p class="section-subtitle">Skip the wait. Place your order ahead for pickup or delivery and enjoy Bellevue favorites at home.</p>
+    <div class="order-box">
+      <h3>Ready When You Are</h3>
+      <p>Order directly through our kitchen for the freshest experience.</p>
+      <a href="#" class="btn-gold">Order on Toast</a>
+    </div>
+  </div>
+</section>
+
+<section class="reservations-section" id="reservations">
+  <div class="section-inner fade-in">
+    <div class="section-label">Reserve a Table</div>
+    <h2 class="section-title">Make a Reservation</h2>
+    <p class="section-subtitle">Book your table in seconds. Perfect for date nights, family dinners, and celebrations.</p>
+    <div class="resy-box">
+      <h3>Book Instantly with Resy</h3>
+      <p>Real-time availability. Instant confirmation. No phone call needed.</p>
+      <a href="#" class="btn-red">Reserve on Resy</a>
+    </div>
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="section-inner fade-in">
+    <div class="section-label">Our Story</div>
+    <h2 class="section-title">More Than a Tavern</h2>
+    <div class="about-grid">
+      <div class="about-image">📷</div>
+      <div class="about-text">
+        <p>For over a century, The Bellevue Tavern has been the heartbeat of Cape May Court House. Since opening its doors in 1905, the tavern has served as the community's gathering place, where neighbors become friends and every meal feels like coming home.</p>
+        <p>Through generations of ownership, the Bellevue has kept its soul intact while evolving with the times. Today, we pair that timeless warm hospitality with a menu that honors classic American tavern fare alongside fresh, local ingredients.</p>
+        <p>Whether you're stopping in for a weeknight burger, celebrating a special occasion over steaks and seafood, or catching the game at the bar with an ice-cold draft, you're part of a tradition that spans more than 100 years.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="section-inner fade-in">
+    <div class="section-label">Visit Us</div>
+    <h2 class="section-title">Hours & Location</h2>
+    <div class="hours-grid">
+      <div class="hours-card">
+        <h3>Hours</h3>
+        <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">11:00 AM – 10:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">11:00 AM – 10:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">11:00 AM – 10:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">11:00 AM – 10:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">11:00 AM – 11:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">11:00 AM – 11:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">11:00 AM – 10:00 PM</span></div>
+      </div>
+      <div class="map-placeholder">
+        <span class="pin">📍</span>
+        <p><strong>The Bellevue Tavern</strong></p>
+        <p>Cape May Court House, NJ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">The Bellevue Tavern</div>
+    <p class="footer-tagline">Cape May Court House, NJ — Since 1905</p>
+    <ul class="footer-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#order">Order Online</a></li>
+      <li><a href="#reservations">Reservations</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#hours">Hours</a></li>
+    </ul>
+    <div class="footer-divider"></div>
+    <p class="footer-copy">&copy; 2025 The Bellevue Tavern. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

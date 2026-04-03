@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniels Plumbing & Heating LLC | Sea Isle City, NJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+/* === Reset & Base === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1e293b;
+  line-height: 1.6;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* === Preview Banner === */
+.preview-banner {
+  background: linear-gradient(90deg, #1e293b 0%, #334155 100%);
+  color: #94a3b8;
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+.preview-banner strong { color: #f59e0b; }
+
+/* === Utility === */
+.container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+.section-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #1e40af;
+  background: #dbeafe;
+  padding: 4px 14px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: #1e293b;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.section-subtitle {
+  font-size: 1.05rem;
+  color: #64748b;
+  max-width: 560px;
+  margin: 0 auto 40px;
+}
+
+/* === Header / Nav === */
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, #1e40af, #2563eb);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+.logo-text {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #1e293b;
+  line-height: 1.2;
+}
+.logo-text small {
+  display: block;
+  font-weight: 500;
+  font-size: 0.7rem;
+  color: #64748b;
+  letter-spacing: 0.03em;
+}
+nav { display: flex; align-items: center; gap: 28px; }
+nav a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #475569;
+  transition: color 0.2s;
+}
+nav a:hover { color: #1e40af; }
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1e40af;
+  color: #fff !important;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s, transform 0.15s;
+}
+.header-cta:hover { background: #1e3a8a; transform: translateY(-1px); }
+@media (max-width: 768px) {
+  nav a:not(.header-cta) { display: none; }
+}
+
+/* === Hero === */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1e3a5f 100%);
+  padding: clamp(60px, 10vw, 100px) 20px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(30,64,175,0.25) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(245,158,11,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-content {
+  max-width: 1140px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #93c5fd;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  backdrop-filter: blur(4px);
+  animation: fadeInUp 0.6s ease-out;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  animation: fadeInUp 0.6s ease-out 0.1s both;
+}
+.hero h1 span { color: #f59e0b; }
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: #94a3b8;
+  max-width: 520px;
+  margin-bottom: 36px;
+  animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  animation: fadeInUp 0.6s ease-out 0.3s both;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #f59e0b;
+  color: #1e293b;
+  padding: 16px 32px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(245,158,11,0.35);
+}
+.btn-primary:hover {
+  background: #fbbf24;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(245,158,11,0.4);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  padding: 16px 28px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  transition: all 0.25s;
+}
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.14);
+  transform: translateY(-2px);
+}
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+.hero-stat strong {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #fff;
+}
+.hero-stat span {
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+@media (max-width: 600px) {
+  .hero-stats { gap: 24px; }
+  .hero-stat strong { font-size: 1.3rem; }
+}
+
+/* === Trust Bar === */
+.trust-bar {
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 20px;
+}
+.trust-items {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px 36px;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #475569;
+}
+.trust-check {
+  width: 22px;
+  height: 22px;
+  background: #dcfce7;
+  color: #16a34a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* === Services === */
+.services {
+  padding: clamp(60px, 8vw, 100px) 20px;
+  text-align: center;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.service-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 32px 24px;
+  text-align: left;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1e40af, #3b82f6);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.service-card:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 8px 30px rgba(30,64,175,0.08);
+  transform: translateY(-4px);
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card.emergency {
+  border-color: #fde68a;
+  background: linear-gradient(135deg, #fffbeb 0%, #fff 100%);
+}
+.service-card.emergency::before {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+.service-icon {
+  width: 52px;
+  height: 52px;
+  background: #eff6ff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+.service-card.emergency .service-icon {
+  background: #fef3c7;
+}
+.service-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1e293b;
+}
+.service-card p {
+  font-size: 0.92rem;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* === Why Choose === */
+.why-choose {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  padding: clamp(60px, 8vw, 100px) 20px;
+  text-align: center;
+}
+.why-choose .section-label { background: rgba(59,130,246,0.15); color: #93c5fd; }
+.why-choose .section-title { color: #fff; }
+.why-choose .section-subtitle { color: #94a3b8; }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.why-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: all 0.3s;
+}
+.why-card:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.15);
+  transform: translateY(-4px);
+}
+.why-icon {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto 16px;
+  color: #fff;
+}
+.why-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.why-card p {
+  font-size: 0.88rem;
+  color: #94a3b8;
+}
+
+/* === Form Section === */
+.form-section {
+  padding: clamp(60px, 8vw, 100px) 20px;
+  text-align: center;
+  background: #f8fafc;
+}
+.form-wrapper {
+  max-width: 680px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: clamp(28px, 4vw, 48px);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+  text-align: left;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 500px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+.form-group label .req { color: #ef4444; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #1e293b;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #1e40af;
+  box-shadow: 0 0 0 3px rgba(30,64,175,0.1);
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-submit {
+  width: 100%;
+  padding: 16px;
+  background: #1e40af;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+  margin-top: 8px;
+}
+.form-submit:hover {
+  background: #1e3a8a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(30,64,175,0.25);
+}
+.form-note {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-top: 14px;
+}
+
+/* === Testimonials === */
+.testimonials {
+  padding: clamp(60px, 8vw, 100px) 20px;
+  text-align: center;
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.testimonial-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 32px 28px;
+  text-align: left;
+  position: relative;
+}
+.testimonial-stars {
+  color: #f59e0b;
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+  letter-spacing: 2px;
+}
+.testimonial-card blockquote {
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.7;
+  margin-bottom: 18px;
+  font-style: italic;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.author-avatar {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.author-info strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #1e293b;
+}
+.author-info span {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* === Service Area === */
+.service-area {
+  background: #eff6ff;
+  padding: 48px 20px;
+  text-align: center;
+}
+.area-title {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+.area-towns {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.area-tag {
+  background: #fff;
+  border: 1px solid #bfdbfe;
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1e40af;
+}
+
+/* === CTA Banner === */
+.cta-banner {
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+  padding: 56px 20px;
+  text-align: center;
+}
+.cta-banner h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: #fff;
+  margin-bottom: 8px;
+}
+.cta-banner p {
+  color: #bfdbfe;
+  font-size: 1.05rem;
+  margin-bottom: 28px;
+}
+.cta-banner .btn-primary {
+  font-size: 1.1rem;
+  padding: 18px 36px;
+}
+
+/* === Footer === */
+.site-footer {
+  background: #0f172a;
+  color: #94a3b8;
+  padding: 48px 20px 28px;
+}
+.footer-grid {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 36px;
+  margin-bottom: 36px;
+}
+.footer-col h4 {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.footer-col p, .footer-col li {
+  font-size: 0.88rem;
+  line-height: 1.8;
+  list-style: none;
+}
+.footer-col a { transition: color 0.2s; }
+.footer-col a:hover { color: #93c5fd; }
+.footer-bottom {
+  max-width: 1140px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+/* === Animations === */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === Mobile-first tap targets === */
+@media (max-width: 768px) {
+  .btn-primary, .btn-secondary, .header-cta, .form-submit {
+    min-height: 48px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Preview Banner -->
+<div class="preview-banner">
+  Preview mockup &mdash; designed for <strong>Daniels Plumbing & Heating</strong> by Cool Notes Web Design
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">&#x1F527;</div>
+      <div class="logo-text">
+        Daniels Plumbing<br>
+        <small>& Heating LLC</small>
+      </div>
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#request">Request Service</a>
+      <a href="tel:+16095551234" class="header-cta">&#x1F4DE; (609) 555-1234</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">&#x2714;&#xFE0F; Licensed &amp; Insured NJ Contractor</div>
+    <h1>Sea Isle City's Trusted<br><span>Plumber Since 2000</span></h1>
+    <p class="hero-sub">Professional plumbing and heating services for Cape May County homeowners. Fast response, honest pricing, and work you can count on.</p>
+    <div class="hero-actions">
+      <a href="#request" class="btn-primary">Request Service Now &rarr;</a>
+      <a href="tel:+16095551234" class="btn-secondary">&#x1F4F1; Call (609) 555-1234</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <strong>20+</strong>
+        <span>Years Experience</span>
+      </div>
+      <div class="hero-stat">
+        <strong>5,000+</strong>
+        <span>Jobs Completed</span>
+      </div>
+      <div class="hero-stat">
+        <strong>24/7</strong>
+        <span>Emergency Service</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Bar -->
+<div class="trust-bar">
+  <div class="trust-items">
+    <div class="trust-item"><span class="trust-check">&#x2713;</span> Licensed &amp; Insured</div>
+    <div class="trust-item"><span class="trust-check">&#x2713;</span> 20+ Years Experience</div>
+    <div class="trust-item"><span class="trust-check">&#x2713;</span> 24/7 Emergency Service</div>
+    <div class="trust-item"><span class="trust-check">&#x2713;</span> Free Estimates</div>
+    <div class="trust-item"><span class="trust-check">&#x2713;</span> Locally Owned &amp; Operated</div>
+  </div>
+</div>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="container">
+    <span class="section-label">What We Do</span>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-subtitle">From routine repairs to complete system installations, we handle it all with the care and precision your home deserves.</p>
+  </div>
+  <div class="services-grid container fade-in">
+    <div class="service-card">
+      <div class="service-icon">&#x1F527;</div>
+      <h3>Plumbing Repair</h3>
+      <p>Leaky faucets, burst pipes, running toilets, and everything in between. Fast, reliable repairs that last.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">&#x1F6BF;</div>
+      <h3>Water Heaters</h3>
+      <p>Installation, repair, and replacement of tank and tankless water heaters. Never run out of hot water again.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">&#x1F525;</div>
+      <h3>Heating Systems</h3>
+      <p>Furnace and boiler installation, maintenance, and repair. Stay warm through every Jersey Shore winter.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">&#x1F4A7;</div>
+      <h3>Drain Cleaning</h3>
+      <p>Professional drain clearing and sewer line services. We locate and resolve blockages quickly.</p>
+    </div>
+    <div class="service-card emergency">
+      <div class="service-icon">&#x1F6A8;</div>
+      <h3>Emergency Service</h3>
+      <p>Plumbing emergencies don't wait &mdash; and neither do we. Available 24/7 for urgent calls in the Sea Isle City area.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">&#x1F6C1;</div>
+      <h3>Bathroom Remodeling</h3>
+      <p>Complete bathroom renovations from concept to completion. Modern upgrades that add value to your home.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Daniels -->
+<section class="why-choose" id="why">
+  <div class="container">
+    <span class="section-label">Why Daniels</span>
+    <h2 class="section-title">Why Homeowners Trust Us</h2>
+    <p class="section-subtitle">We've built our reputation one job at a time. Here's what sets us apart.</p>
+    <div class="why-grid fade-in">
+      <div class="why-card">
+        <div class="why-icon">&#x1F3C6;</div>
+        <h3>Licensed &amp; Insured</h3>
+        <p>Fully licensed NJ plumbing contractor. Your home is protected.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#x1F4C5;</div>
+        <h3>20+ Years Experience</h3>
+        <p>Serving Sea Isle City and Cape May County since 2000.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#x23F0;</div>
+        <h3>24/7 Emergency</h3>
+        <p>Day or night, weekends and holidays. We're always just a call away.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#x1F4B0;</div>
+        <h3>Free Estimates</h3>
+        <p>Transparent pricing with no hidden fees. Know the cost before we start.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Service Request Form -->
+<section class="form-section" id="request">
+  <div class="container">
+    <span class="section-label">Get Started</span>
+    <h2 class="section-title">Request Service</h2>
+    <p class="section-subtitle">Fill out the form below and we'll get back to you within 1 business hour. For emergencies, call us directly.</p>
+  </div>
+  <div class="form-wrapper fade-in">
+    <form onsubmit="return false;">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" placeholder="John Smith">
+        </div>
+        <div class="form-group">
+          <label>Phone Number <span class="req">*</span></label>
+          <input type="tel" placeholder="(609) 555-0000">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Service Needed <span class="req">*</span></label>
+        <select>
+          <option value="" disabled selected>Select a service...</option>
+          <option>Plumbing Repair</option>
+          <option>Water Heater Service</option>
+          <option>Heating System Service</option>
+          <option>Drain Cleaning</option>
+          <option>Emergency Service</option>
+          <option>Bathroom Remodeling</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Describe the Issue</label>
+        <textarea placeholder="Tell us what's going on and we'll come prepared..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Submit Service Request</button>
+      <p class="form-note">We respond within 1 business hour. Your information is never shared.</p>
+    </form>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="container">
+    <span class="section-label">Reviews</span>
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-subtitle">Don't just take our word for it. Here's what your neighbors have to say.</p>
+    <div class="testimonials-grid fade-in">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"Our water heater failed on a Saturday night in January. Called Daniels and they had someone at our house within an hour. New unit installed the next morning. Couldn't ask for better service &mdash; they saved us from a frozen weekend."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">MR</div>
+          <div class="author-info">
+            <strong>Mike R.</strong>
+            <span>Sea Isle City homeowner</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"We've used Daniels for everything from a small leak to a full bathroom remodel. Always professional, always fair on pricing, and the work is top-notch. They're the only plumber we call."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">KT</div>
+          <div class="author-info">
+            <strong>Karen T.</strong>
+            <span>Avalon homeowner</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Service Area -->
+<div class="service-area">
+  <div class="container">
+    <p class="area-title">&#x1F4CD; Proudly Serving Cape May County</p>
+    <p style="color:#64748b; font-size:0.92rem;">Based in Sea Isle City, serving our neighbors across the shore.</p>
+    <div class="area-towns">
+      <span class="area-tag">Sea Isle City</span>
+      <span class="area-tag">Avalon</span>
+      <span class="area-tag">Stone Harbor</span>
+      <span class="area-tag">Ocean City</span>
+      <span class="area-tag">Cape May</span>
+      <span class="area-tag">Wildwood</span>
+    </div>
+  </div>
+</div>
+
+<!-- CTA Banner -->
+<div class="cta-banner">
+  <h2>Ready to Get Your Problem Fixed?</h2>
+  <p>Call now for a free estimate or fill out our service request form.</p>
+  <a href="tel:+16095551234" class="btn-primary">&#x1F4DE; Call (609) 555-1234</a>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Daniels Plumbing &amp; Heating LLC</h4>
+      <p>Serving Sea Isle City and Cape May County with honest, reliable plumbing and heating services since 2000.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>&#x1F4DE; <a href="tel:+16095551234">(609) 555-1234</a></li>
+        <li>&#x2709;&#xFE0F; info@danielsplumbing.com</li>
+        <li>&#x1F4CD; Sea Isle City, NJ 08243</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <ul>
+        <li>Mon &ndash; Fri: 7:00 AM &ndash; 5:00 PM</li>
+        <li>Saturday: 8:00 AM &ndash; 2:00 PM</li>
+        <li>Sunday: Emergency Only</li>
+        <li style="color:#f59e0b; font-weight:600; margin-top:6px;">24/7 Emergency Available</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#request">Request Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 Daniels Plumbing &amp; Heating LLC. All rights reserved.</span>
+    <span>NJ Master Plumber License #XXXXX</span>
+  </div>
+</footer>
+
+<!-- Scroll Animations -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(function(el) {
+    observer.observe(el);
+  });
+});
+</script>
+
+</body>
+</html>

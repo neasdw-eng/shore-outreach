@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7th Street Surf Shop — Ocean City, NJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --midnight: #0f1729;
+  --coral: #ff6b6b;
+  --turquoise: #00d2ff;
+  --sand: #f5e6cc;
+  --white: #ffffff;
+}
+body { font-family: 'Inter', sans-serif; color: var(--white); background: var(--midnight); overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+
+/* Preview Banner */
+.preview-banner {
+  background: linear-gradient(90deg, var(--coral), var(--turquoise));
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--midnight);
+  letter-spacing: 0.5px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Animations */
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Nav */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background: rgba(15, 23, 41, 0.95);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 37px;
+  z-index: 999;
+}
+.nav-logo { font-family: 'Bebas Neue', cursive; font-size: 28px; letter-spacing: 2px; }
+.nav-logo span { color: var(--turquoise); }
+.nav-links { display: flex; gap: 30px; list-style: none; }
+.nav-links a { font-size: 14px; font-weight: 500; letter-spacing: 0.5px; transition: color 0.3s; }
+.nav-links a:hover { color: var(--turquoise); }
+.nav-cta {
+  background: var(--coral);
+  color: var(--white);
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4); }
+.mobile-menu { display: none; cursor: pointer; font-size: 28px; }
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  background: linear-gradient(135deg, var(--midnight) 0%, #162040 50%, #0a1628 100%);
+  overflow: hidden;
+  padding: 60px 20px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(0, 210, 255, 0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 50%, rgba(255, 107, 107, 0.06) 0%, transparent 50%);
+  animation: drift 20s ease-in-out infinite;
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-5%, 3%); }
+}
+.hero-content { position: relative; z-index: 1; max-width: 800px; }
+.hero-tag {
+  display: inline-block;
+  background: rgba(0, 210, 255, 0.15);
+  border: 1px solid rgba(0, 210, 255, 0.3);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--turquoise);
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(48px, 10vw, 100px);
+  letter-spacing: 4px;
+  line-height: 0.95;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--white) 0%, var(--sand) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p {
+  font-size: clamp(16px, 2.5vw, 22px);
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+.hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--coral);
+  color: var(--white);
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(255, 107, 107, 0.4); }
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.btn-secondary:hover { border-color: var(--turquoise); color: var(--turquoise); }
+.wave-divider {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  overflow: hidden;
+}
+.wave-divider svg { width: 100%; height: 100%; }
+
+/* Sections */
+section { padding: 80px 5%; }
+.section-title {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.section-title h2 {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+.section-title p {
+  color: rgba(255,255,255,0.6);
+  font-size: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.accent-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--coral), var(--turquoise));
+  margin: 16px auto 0;
+  border-radius: 2px;
+}
+
+/* Categories */
+.categories { background: #111d33; }
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.cat-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 32px 20px;
+  text-align: center;
+  transition: all 0.4s;
+  cursor: pointer;
+}
+.cat-card:hover {
+  background: rgba(0, 210, 255, 0.08);
+  border-color: rgba(0, 210, 255, 0.3);
+  transform: translateY(-6px);
+}
+.cat-icon { font-size: 40px; margin-bottom: 12px; }
+.cat-card h3 { font-size: 15px; font-weight: 600; letter-spacing: 0.5px; }
+
+/* Lessons */
+.lessons { background: var(--midnight); }
+.lesson-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.lesson-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+.lesson-card:hover { border-color: rgba(0, 210, 255, 0.3); transform: translateY(-4px); }
+.lesson-card.featured {
+  border-color: var(--coral);
+  background: linear-gradient(145deg, rgba(255,107,107,0.1), rgba(255,107,107,0.02));
+}
+.lesson-card.featured::before {
+  content: 'MOST POPULAR';
+  position: absolute;
+  top: 16px;
+  right: -32px;
+  background: var(--coral);
+  padding: 4px 40px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transform: rotate(45deg);
+}
+.lesson-type { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--turquoise); font-weight: 600; margin-bottom: 8px; }
+.lesson-card h3 { font-family: 'Bebas Neue', cursive; font-size: 28px; letter-spacing: 2px; margin-bottom: 8px; }
+.lesson-price { font-size: 36px; font-weight: 700; color: var(--coral); margin-bottom: 4px; }
+.lesson-price span { font-size: 16px; color: rgba(255,255,255,0.5); font-weight: 400; }
+.lesson-details { list-style: none; margin: 20px 0; }
+.lesson-details li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; color: rgba(255,255,255,0.7); }
+.lesson-details li:last-child { border: none; }
+.lesson-btn {
+  display: inline-block;
+  padding: 12px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 2px solid rgba(255,255,255,0.2);
+  transition: all 0.3s;
+  margin-top: 8px;
+  cursor: pointer;
+  background: transparent;
+  color: white;
+}
+.lesson-btn:hover { border-color: var(--turquoise); color: var(--turquoise); }
+.lesson-card.featured .lesson-btn { background: var(--coral); border-color: var(--coral); }
+.lesson-card.featured .lesson-btn:hover { box-shadow: 0 8px 25px rgba(255,107,107,0.4); }
+
+/* Wave Cam */
+.wavecam { background: #111d33; }
+.cam-container {
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg, #0a1628, #1a2a4a);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.cam-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.play-btn {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255, 107, 107, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+}
+.play-btn:hover { transform: scale(1.1); box-shadow: 0 0 40px rgba(255,107,107,0.5); }
+.play-btn::after { content: ''; border-left: 24px solid white; border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 4px; }
+.cam-label { font-size: 14px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
+.cam-live {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.cam-live::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--coral);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* Locations */
+.locations { background: var(--midnight); }
+.loc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.loc-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 28px 24px;
+  transition: all 0.4s;
+}
+.loc-card:hover { border-color: rgba(0,210,255,0.3); transform: translateY(-4px); }
+.loc-pin { font-size: 28px; margin-bottom: 12px; }
+.loc-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.loc-card p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+/* Photo Grid */
+.photo-grid-section { background: #111d33; }
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 4px;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.photo-item {
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, rgba(0,210,255,0.1), rgba(255,107,107,0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  transition: all 0.4s;
+  cursor: pointer;
+}
+.photo-item:hover { transform: scale(1.05); z-index: 1; }
+
+/* Newsletter */
+.newsletter {
+  background: linear-gradient(135deg, rgba(255,107,107,0.1), rgba(0,210,255,0.1));
+  text-align: center;
+}
+.newsletter-form {
+  display: flex;
+  gap: 12px;
+  max-width: 500px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.newsletter-form input {
+  flex: 1;
+  min-width: 250px;
+  padding: 16px 24px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  color: white;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.newsletter-form input::placeholder { color: rgba(255,255,255,0.4); }
+.newsletter-form input:focus { border-color: var(--turquoise); }
+.newsletter-form button {
+  padding: 16px 36px;
+  border-radius: 50px;
+  background: var(--coral);
+  color: white;
+  border: none;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.newsletter-form button:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255,107,107,0.4); }
+
+/* Footer */
+footer {
+  background: #080e1a;
+  padding: 60px 5% 30px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto 40px;
+}
+.footer-brand h3 { font-family: 'Bebas Neue', cursive; font-size: 24px; letter-spacing: 2px; margin-bottom: 12px; }
+.footer-brand p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+.footer-col h4 { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; color: var(--turquoise); }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a { font-size: 14px; color: rgba(255,255,255,0.5); transition: color 0.3s; }
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .mobile-menu { display: block; }
+  section { padding: 60px 5%; }
+  .hero { min-height: 90vh; }
+  .cat-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 480px) {
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-btns { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="preview-banner">Preview mockup — designed for 7th Street Surf Shop by Nick Eisele</div>
+
+<nav>
+  <div class="nav-logo">7TH STREET <span>SURF</span></div>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#lessons">Lessons</a></li>
+    <li><a href="#wavecam">Wave Cam</a></li>
+    <li><a href="#locations">Locations</a></li>
+  </ul>
+  <a href="#shop" class="nav-cta">Shop Now</a>
+  <div class="mobile-menu">&#9776;</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Ocean City, NJ Since 1986</div>
+    <h1>7th Street<br>Surf Shop</h1>
+    <p>Riding Ocean City waves since 1986. Gear up for your next adventure with 4 locations along the shore.</p>
+    <div class="hero-btns">
+      <a href="#shop" class="btn-primary">Shop Online</a>
+      <a href="#lessons" class="btn-secondary">Book a Lesson</a>
+    </div>
+  </div>
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path fill="#111d33" d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z"/>
+    </svg>
+  </div>
+</section>
+
+<section class="categories" id="shop">
+  <div class="section-title fade-in">
+    <h2>Shop by Category</h2>
+    <p>Everything you need from board to beach</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card fade-in"><div class="cat-icon">&#127946;</div><h3>Mens</h3></div>
+    <div class="cat-card fade-in"><div class="cat-icon">&#128087;</div><h3>Womens</h3></div>
+    <div class="cat-card fade-in"><div class="cat-icon">&#127944;</div><h3>Kids</h3></div>
+    <div class="cat-card fade-in"><div class="cat-icon">&#128374;</div><h3>Accessories</h3></div>
+    <div class="cat-card fade-in"><div class="cat-icon">&#129404;</div><h3>Wetsuits</h3></div>
+    <div class="cat-card fade-in"><div class="cat-icon">&#127940;</div><h3>Surfboards</h3></div>
+  </div>
+</section>
+
+<section class="lessons" id="lessons">
+  <div class="section-title fade-in">
+    <h2>Surf Lessons</h2>
+    <p>Learn to ride with Ocean City's most experienced instructors</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="lesson-cards">
+    <div class="lesson-card fade-in">
+      <div class="lesson-type">One-on-One</div>
+      <h3>Private Lesson</h3>
+      <div class="lesson-price">$85<span>/session</span></div>
+      <ul class="lesson-details">
+        <li>90-minute session</li>
+        <li>All equipment included</li>
+        <li>Personalized coaching</li>
+        <li>Ages 8+</li>
+      </ul>
+      <button class="lesson-btn">Book Now</button>
+    </div>
+    <div class="lesson-card featured fade-in">
+      <div class="lesson-type">Best Value</div>
+      <h3>Group Lesson</h3>
+      <div class="lesson-price">$55<span>/person</span></div>
+      <ul class="lesson-details">
+        <li>2-hour session</li>
+        <li>All equipment included</li>
+        <li>Max 6 students</li>
+        <li>Ages 10+</li>
+      </ul>
+      <button class="lesson-btn">Book Now</button>
+    </div>
+    <div class="lesson-card fade-in">
+      <div class="lesson-type">Weekly Program</div>
+      <h3>Kids Camp</h3>
+      <div class="lesson-price">$275<span>/week</span></div>
+      <ul class="lesson-details">
+        <li>5 days, 3 hrs/day</li>
+        <li>All equipment included</li>
+        <li>Lunch included</li>
+        <li>Ages 6-14</li>
+      </ul>
+      <button class="lesson-btn">Book Now</button>
+    </div>
+  </div>
+</section>
+
+<section class="wavecam" id="wavecam">
+  <div class="section-title fade-in">
+    <h2>Live Wave Cam</h2>
+    <p>Check the surf conditions before you head out</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="cam-container fade-in">
+    <div class="cam-live">LIVE</div>
+    <div class="cam-overlay">
+      <button class="play-btn" aria-label="Play wave cam"></button>
+      <div class="cam-label">Click to View Live Cam</div>
+    </div>
+  </div>
+</section>
+
+<section class="locations" id="locations">
+  <div class="section-title fade-in">
+    <h2>4 Locations</h2>
+    <p>Find us all over Ocean City</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="loc-grid">
+    <div class="loc-card fade-in">
+      <div class="loc-pin">&#128205;</div>
+      <h3>7th & Boardwalk</h3>
+      <p>Flagship store on the boards<br>Open Daily 9am - 10pm</p>
+    </div>
+    <div class="loc-card fade-in">
+      <div class="loc-pin">&#128205;</div>
+      <h3>12th & Asbury</h3>
+      <p>Full surf & skate shop<br>Open Daily 9am - 9pm</p>
+    </div>
+    <div class="loc-card fade-in">
+      <div class="loc-pin">&#128205;</div>
+      <h3>34th & West Ave</h3>
+      <p>Board rentals & lessons HQ<br>Open Daily 8am - 7pm</p>
+    </div>
+    <div class="loc-card fade-in">
+      <div class="loc-pin">&#128205;</div>
+      <h3>9th & Central</h3>
+      <p>Outlet & clearance<br>Open Daily 10am - 8pm</p>
+    </div>
+  </div>
+</section>
+
+<section class="photo-grid-section">
+  <div class="section-title fade-in">
+    <h2>@7thstreetsurfshop</h2>
+    <p>Follow the stoke on Instagram</p>
+    <div class="accent-line"></div>
+  </div>
+  <div class="photo-grid fade-in">
+    <div class="photo-item">&#127754;</div>
+    <div class="photo-item">&#127940;</div>
+    <div class="photo-item">&#127774;</div>
+    <div class="photo-item">&#127796;</div>
+    <div class="photo-item">&#128247;</div>
+    <div class="photo-item">&#129336;</div>
+    <div class="photo-item">&#127958;</div>
+    <div class="photo-item">&#128293;</div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="section-title fade-in">
+    <h2>Stay in the Lineup</h2>
+    <p>Get exclusive deals, surf reports, and event updates delivered to your inbox</p>
+    <div class="accent-line"></div>
+  </div>
+  <form class="newsletter-form fade-in" onsubmit="return false;">
+    <input type="email" placeholder="Enter your email address">
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>7TH STREET SURF</h3>
+      <p>Ocean City's original surf shop. Riding waves and building community since 1986.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Surfboards</a></li>
+        <li><a href="#">Wetsuits</a></li>
+        <li><a href="#">Apparel</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="#">Surf Lessons</a></li>
+        <li><a href="#">Kids Camp</a></li>
+        <li><a href="#">Rentals</a></li>
+        <li><a href="#">Wave Cam</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 7th Street Surf Shop. All rights reserved. Ocean City, NJ.</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

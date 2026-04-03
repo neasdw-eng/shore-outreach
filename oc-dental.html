@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean City Dental Center | Your Smile, Our Passion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #1e293b;
+            background: #ffffff;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* ========== UTILITY ========== */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #0d9488;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+        .text-center { text-align: center; }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-fade-up { animation: fadeInUp 0.7s ease-out both; }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out both; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* ========== PREVIEW BANNER ========== */
+        .preview-banner {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #94a3b8;
+            text-align: center;
+            padding: 10px 24px;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+        .preview-banner strong { color: #0d9488; }
+
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0 24px;
+            animation: slideDown 0.5s ease-out;
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #0f172a;
+        }
+        .nav-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #0d9488, #14b8a6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        .nav-links { display: flex; align-items: center; gap: 32px; }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #475569;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: #0d9488; }
+        .nav-cta {
+            background: #0d9488;
+            color: #fff !important;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .nav-cta:hover { background: #0f766e; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(13,148,136,0.3); }
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .nav-hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #0f172a;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 50%, #eff6ff 100%);
+            padding: 80px 24px 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(13,148,136,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(59,130,246,0.06) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content { max-width: 560px; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(13,148,136,0.1);
+            color: #0d9488;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.7s ease-out 0.1s both;
+        }
+        .hero h1 span { color: #0d9488; }
+        .hero p {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 36px;
+            line-height: 1.7;
+            animation: fadeInUp 0.7s ease-out 0.2s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.7s ease-out 0.3s both;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,148,136,0.35); }
+        .btn-secondary {
+            background: #fff;
+            color: #0f172a;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-secondary:hover { border-color: #0d9488; color: #0d9488; transform: translateY(-1px); }
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+        .hero-image-placeholder {
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #ccfbf1, #dbeafe);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 4rem;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(13,148,136,0.15);
+        }
+        .hero-image-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 27px;
+            background: linear-gradient(135deg, #0d9488, #3b82f6);
+            z-index: -1;
+            opacity: 0.3;
+        }
+        .hero-image-label {
+            font-size: 0.85rem;
+            color: #0d9488;
+            font-weight: 600;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid #e2e8f0;
+            animation: fadeInUp 0.7s ease-out 0.5s both;
+        }
+        .hero-stat-number {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #0d9488;
+        }
+        .hero-stat-text {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        /* ========== TRUST BAR ========== */
+        .trust-bar {
+            background: #0f172a;
+            padding: 20px 24px;
+        }
+        .trust-bar .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .trust-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(13,148,136,0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        .trust-item-ssl .trust-icon { background: rgba(34,197,94,0.2); }
+        .trust-item-ssl { color: #4ade80; }
+
+        /* ========== SERVICES ========== */
+        .services {
+            padding: 100px 24px;
+            background: #f8fafc;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .service-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 36px 28px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0d9488, #3b82f6);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+            border-color: transparent;
+        }
+        .service-card:hover::before { opacity: 1; }
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .service-icon-teal { background: rgba(13,148,136,0.1); }
+        .service-icon-blue { background: rgba(59,130,246,0.1); }
+        .service-icon-purple { background: rgba(139,92,246,0.1); }
+        .service-icon-rose { background: rgba(244,63,94,0.1); }
+        .service-icon-amber { background: rgba(245,158,11,0.1); }
+        .service-icon-sky { background: rgba(14,165,233,0.1); }
+        .service-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+        .service-card p {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #0d9488;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 16px;
+            transition: gap 0.2s;
+        }
+        .service-card:hover .service-link { gap: 10px; }
+
+        /* ========== TEAM ========== */
+        .team {
+            padding: 100px 24px;
+            background: #fff;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .team-card {
+            text-align: center;
+            padding: 40px 24px;
+            border-radius: 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        .team-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+        }
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #fff;
+        }
+        .team-avatar-1 { background: linear-gradient(135deg, #0d9488, #14b8a6); }
+        .team-avatar-2 { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+        .team-avatar-3 { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+        .team-card h3 { font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+        .team-card .team-role { font-size: 0.85rem; color: #0d9488; font-weight: 600; margin-bottom: 12px; }
+        .team-card p { font-size: 0.88rem; color: #64748b; line-height: 1.6; }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonials {
+            padding: 100px 24px;
+            background: linear-gradient(135deg, #f0fdfa, #eff6ff);
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+        .testimonial-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 36px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .testimonial-stars {
+            color: #f59e0b;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+        .testimonial-card blockquote {
+            font-size: 1rem;
+            color: #334155;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .testimonial-author-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .testimonial-author-avatar-1 { background: linear-gradient(135deg, #0d9488, #14b8a6); }
+        .testimonial-author-avatar-2 { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+        .testimonial-author-name { font-weight: 600; font-size: 0.9rem; color: #0f172a; }
+        .testimonial-author-detail { font-size: 0.8rem; color: #94a3b8; }
+
+        /* ========== BOOKING ========== */
+        .booking {
+            padding: 100px 24px;
+            background: #fff;
+        }
+        .booking-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        .booking-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+        .booking-info p {
+            color: #64748b;
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+        .booking-perks { display: flex; flex-direction: column; gap: 14px; }
+        .booking-perk {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: #334155;
+            font-weight: 500;
+        }
+        .booking-perk-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(13,148,136,0.1);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .booking-form {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid #e2e8f0;
+        }
+        .booking-form h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 24px;
+        }
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            color: #0f172a;
+            background: #fff;
+            transition: all 0.2s;
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #0d9488;
+            box-shadow: 0 0 0 3px rgba(13,148,136,0.1);
+        }
+        .form-group input::placeholder { color: #94a3b8; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 6px;
+        }
+        .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,148,136,0.35); }
+        .form-note {
+            text-align: center;
+            font-size: 0.78rem;
+            color: #94a3b8;
+            margin-top: 12px;
+        }
+
+        /* ========== INSURANCE ========== */
+        .insurance {
+            padding: 80px 24px;
+            background: #f8fafc;
+        }
+        .insurance-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .insurance-logo {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px 28px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+        .insurance-logo:hover { border-color: #0d9488; color: #0d9488; transform: translateY(-2px); }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 64px 24px 32px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+        .footer-brand p { color: #94a3b8; font-size: 0.9rem; line-height: 1.7; margin-top: 12px; }
+        .footer h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 16px; color: #fff; }
+        .footer ul li { margin-bottom: 10px; }
+        .footer ul li a { color: #94a3b8; font-size: 0.88rem; transition: color 0.2s; }
+        .footer ul li a:hover { color: #14b8a6; }
+        .footer-hours li {
+            color: #94a3b8;
+            font-size: 0.88rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .footer-hours li span:last-child { color: #e2e8f0; font-weight: 500; }
+        .footer-bottom {
+            border-top: 1px solid #1e293b;
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer-bottom p { color: #64748b; font-size: 0.82rem; }
+        .footer-social { display: flex; gap: 12px; }
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            background: #1e293b;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .footer-social a:hover { background: #0d9488; color: #fff; }
+
+        /* ========== MOBILE NAV ========== */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15,23,42,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+        }
+        .mobile-menu.active { display: block; }
+        .mobile-menu-panel {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 280px;
+            height: 100%;
+            background: #fff;
+            padding: 24px;
+            box-shadow: -8px 0 24px rgba(0,0,0,0.1);
+        }
+        .mobile-menu-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+        .mobile-menu-panel a {
+            display: block;
+            padding: 14px 0;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #334155;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .hero .container { grid-template-columns: 1fr; text-align: center; }
+            .hero-content { max-width: 100%; margin: 0 auto; }
+            .hero-buttons { justify-content: center; }
+            .hero-stats { justify-content: center; }
+            .hero-visual { display: none; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .booking-wrapper { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-hamburger { display: flex; }
+            .services-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .trust-bar .container { gap: 24px; }
+            .hero { padding: 60px 24px 80px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .insurance-logos { gap: 16px; }
+            .insurance-logo { padding: 12px 20px; font-size: 0.75rem; }
+        }
+
+        /* ========== SCROLL REVEAL ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preview Banner -->
+    <div class="preview-banner">
+        Preview mockup — designed for <strong>Ocean City Dental Center</strong> by your web design partner
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">&#x1F9B7;</div>
+                OC Dental
+            </a>
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#team">Our Team</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#insurance">Insurance</a>
+                <a href="#booking" class="nav-cta">Book Now</a>
+            </div>
+            <button class="nav-hamburger" onclick="document.getElementById('mobileMenu').classList.add('active')">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu" onclick="this.classList.remove('active')">
+        <div class="mobile-menu-panel" onclick="event.stopPropagation()">
+            <button class="mobile-menu-close" onclick="document.getElementById('mobileMenu').classList.remove('active')">&times;</button>
+            <a href="#services" onclick="document.getElementById('mobileMenu').classList.remove('active')">Services</a>
+            <a href="#team" onclick="document.getElementById('mobileMenu').classList.remove('active')">Our Team</a>
+            <a href="#testimonials" onclick="document.getElementById('mobileMenu').classList.remove('active')">Reviews</a>
+            <a href="#insurance" onclick="document.getElementById('mobileMenu').classList.remove('active')">Insurance</a>
+            <a href="#booking" onclick="document.getElementById('mobileMenu').classList.remove('active')">Book Appointment</a>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">&#x2728; Now Accepting New Patients</div>
+                <h1>Your Smile, Our <span>Passion</span> — Serving Ocean City Families</h1>
+                <p>Experience modern dentistry in a warm, welcoming environment. From routine cleanings to full cosmetic transformations, our experienced team is here for every smile.</p>
+                <div class="hero-buttons">
+                    <a href="#booking" class="btn-primary">Book Your Appointment &rarr;</a>
+                    <a href="#services" class="btn-secondary">&#x1F9B7; Our Services</a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <div class="hero-stat-number">20+</div>
+                        <div class="hero-stat-text">Years Serving OC</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-number">10K+</div>
+                        <div class="hero-stat-text">Happy Patients</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-number">4.9</div>
+                        <div class="hero-stat-text">Google Rating</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-placeholder">
+                    <span>&#x1F9B7;</span>
+                    <span class="hero-image-label">Professional Photo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+        <div class="container">
+            <div class="trust-item trust-item-ssl">
+                <div class="trust-icon">&#x1F512;</div>
+                <div>
+                    <strong>SSL Secured</strong><br>
+                    <span style="font-size:0.75rem; opacity:0.7">256-bit Encryption</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">&#x1F3E5;</div>
+                <div>
+                    <strong>HIPAA Compliant</strong><br>
+                    <span style="font-size:0.75rem; opacity:0.7">Your Data is Protected</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">&#x2B50;</div>
+                <div>
+                    <strong>5-Star Rated</strong><br>
+                    <span style="font-size:0.75rem; opacity:0.7">200+ Google Reviews</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">&#x1F6E1;&#xFE0F;</div>
+                <div>
+                    <strong>Safe & Sterile</strong><br>
+                    <span style="font-size:0.75rem; opacity:0.7">CDC Guidelines</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services -->
+    <section id="services" class="services">
+        <div class="container text-center">
+            <span class="section-label">What We Offer</span>
+            <h2 class="section-title">Comprehensive Dental Services</h2>
+            <p class="section-subtitle">From your child's first visit to advanced cosmetic procedures, we provide everything your family needs under one roof.</p>
+        </div>
+        <div class="container">
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon service-icon-teal">&#x1F9B7;</div>
+                    <h3>General Dentistry</h3>
+                    <p>Routine exams, cleanings, fillings, and preventive care to keep your smile healthy year-round.</p>
+                    <span class="service-link">Learn more &rarr;</span>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon service-icon-blue">&#x2728;</div>
+                    <h3>Cosmetic Dentistry</h3>
+                    <p>Veneers, bonding, and smile makeovers to help you look and feel your absolute best.</p>
+                    <span class="service-link">Learn more &rarr;</span>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon service-icon-purple">&#x1F600;</div>
+                    <h3>Orthodontics</h3>
+                    <p>Invisalign and traditional braces for straighter teeth and a more confident smile at any age.</p>
+                    <span class="service-link">Learn more &rarr;</span>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon service-icon-rose">&#x1F6A8;</div>
+                    <h3>Emergency Dental</h3>
+                    <p>Same-day appointments for toothaches, broken teeth, and urgent dental situations.</p>
+                    <span class="service-link">Learn more &rarr;</span>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon service-icon-amber">&#x1F476;</div>
+                    <h3>Pediatric Dentistry</h3>
+                    <p>Gentle, kid-friendly care that makes dental visits fun and stress-free for little ones.</p>
+                    <span class="service-link">Learn more &rarr;</span>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon service-icon-sky">&#x1F4A0;</div>
+                    <h3>Teeth Whitening</h3>
+                    <p>Professional in-office and take-home whitening for a brighter, more radiant smile.</p>
+                    <span class="service-link">Learn more &rarr;</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team" class="team">
+        <div class="container text-center">
+            <span class="section-label">Our Doctors</span>
+            <h2 class="section-title">Meet Our Team</h2>
+            <p class="section-subtitle">Experienced, compassionate professionals dedicated to your comfort and oral health.</p>
+        </div>
+        <div class="container">
+            <div class="team-grid">
+                <div class="team-card reveal">
+                    <div class="team-avatar team-avatar-1">&#x1F468;&#x200D;&#x2695;&#xFE0F;</div>
+                    <h3>Dr. Michael Torres, DDS</h3>
+                    <div class="team-role">General & Cosmetic Dentistry</div>
+                    <p>Over 15 years of experience providing comprehensive dental care with a gentle touch.</p>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-avatar team-avatar-2">&#x1F469;&#x200D;&#x2695;&#xFE0F;</div>
+                    <h3>Dr. Sarah Chen, DMD</h3>
+                    <div class="team-role">Orthodontics & Pediatrics</div>
+                    <p>Specializes in creating beautiful smiles for patients of all ages, from toddlers to adults.</p>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-avatar team-avatar-3">&#x1F468;&#x200D;&#x2695;&#xFE0F;</div>
+                    <h3>Dr. James Patel, DDS</h3>
+                    <div class="team-role">Oral Surgery & Implants</div>
+                    <p>Board-certified oral surgeon specializing in dental implants and restorative procedures.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials">
+        <div class="container text-center">
+            <span class="section-label">Patient Stories</span>
+            <h2 class="section-title">What Our Patients Say</h2>
+            <p class="section-subtitle">Real experiences from families who trust us with their smiles.</p>
+        </div>
+        <div class="container">
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <blockquote>"I've been terrified of the dentist my entire life, but Dr. Torres and his team made me feel completely at ease. The office is beautiful, the staff is kind, and my teeth have never looked better. I actually look forward to my appointments now!"</blockquote>
+                    <div class="testimonial-author">
+                        <div class="testimonial-author-avatar testimonial-author-avatar-1">M</div>
+                        <div>
+                            <div class="testimonial-author-name">Maria Gonzalez</div>
+                            <div class="testimonial-author-detail">Patient since 2019</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <blockquote>"We bring our whole family here — three kids and two adults. Dr. Chen is amazing with our children. The online booking is so convenient, and they're always on time. Best dental practice at the shore, hands down."</blockquote>
+                    <div class="testimonial-author">
+                        <div class="testimonial-author-avatar testimonial-author-avatar-2">R</div>
+                        <div>
+                            <div class="testimonial-author-name">Robert & Amy Fischer</div>
+                            <div class="testimonial-author-detail">Family patients since 2017</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="booking" class="booking">
+        <div class="container text-center">
+            <span class="section-label">Get Started</span>
+            <h2 class="section-title">Book Your Visit Today</h2>
+            <p class="section-subtitle">Schedule online in seconds. We'll confirm your appointment within the hour.</p>
+        </div>
+        <div class="container">
+            <div class="booking-wrapper">
+                <div class="booking-info reveal">
+                    <h3>Why Patients Choose Us</h3>
+                    <p>We believe every patient deserves a dental experience that is comfortable, transparent, and results-driven. Here's what sets us apart.</p>
+                    <div class="booking-perks">
+                        <div class="booking-perk">
+                            <div class="booking-perk-icon">&#x2705;</div>
+                            Same-day emergency appointments
+                        </div>
+                        <div class="booking-perk">
+                            <div class="booking-perk-icon">&#x2705;</div>
+                            Most insurance plans accepted
+                        </div>
+                        <div class="booking-perk">
+                            <div class="booking-perk-icon">&#x2705;</div>
+                            Flexible financing options
+                        </div>
+                        <div class="booking-perk">
+                            <div class="booking-perk-icon">&#x2705;</div>
+                            State-of-the-art technology
+                        </div>
+                        <div class="booking-perk">
+                            <div class="booking-perk-icon">&#x2705;</div>
+                            Comfortable, spa-like environment
+                        </div>
+                        <div class="booking-perk">
+                            <div class="booking-perk-icon">&#x2705;</div>
+                            Secure, HIPAA-compliant patient portal
+                        </div>
+                    </div>
+                </div>
+                <div class="booking-form reveal">
+                    <h3>Request an Appointment</h3>
+                    <form onsubmit="event.preventDefault(); alert('Thank you! This is a demo — no data was submitted.');">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fname">First Name</label>
+                                <input type="text" id="fname" placeholder="John">
+                            </div>
+                            <div class="form-group">
+                                <label for="lname">Last Name</label>
+                                <input type="text" id="lname" placeholder="Smith">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="(609) 555-0123">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Preferred Date</label>
+                                <input type="date" id="date">
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Service Needed</label>
+                                <select id="service">
+                                    <option value="">Select a service</option>
+                                    <option>General Checkup & Cleaning</option>
+                                    <option>Cosmetic Consultation</option>
+                                    <option>Orthodontics / Invisalign</option>
+                                    <option>Emergency Visit</option>
+                                    <option>Pediatric Dentistry</option>
+                                    <option>Teeth Whitening</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="form-submit">Request Appointment &rarr;</button>
+                        <p class="form-note">&#x1F512; Your information is encrypted and secure. We never share your data.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insurance -->
+    <section id="insurance" class="insurance">
+        <div class="container text-center">
+            <span class="section-label">Insurance & Payment</span>
+            <h2 class="section-title">We Accept Most Major Plans</h2>
+            <p class="section-subtitle">Don't see your plan? Give us a call — we work with most providers and offer flexible payment options.</p>
+            <div class="insurance-logos">
+                <div class="insurance-logo">DELTA DENTAL</div>
+                <div class="insurance-logo">CIGNA</div>
+                <div class="insurance-logo">AETNA</div>
+                <div class="insurance-logo">METLIFE</div>
+                <div class="insurance-logo">BLUE CROSS</div>
+                <div class="insurance-logo">UNITED</div>
+                <div class="insurance-logo">GUARDIAN</div>
+                <div class="insurance-logo">HUMANA</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="nav-logo" style="color:#fff;">
+                        <div class="nav-logo-icon">&#x1F9B7;</div>
+                        Ocean City Dental Center
+                    </div>
+                    <p>Providing exceptional dental care to Ocean City, NJ families for over 20 years. Your comfort and health are our top priorities.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#booking">Book Online</a></li>
+                        <li><a href="#insurance">Insurance</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="#">&#x1F4CD; 123 Boardwalk Ave, Suite 200<br>Ocean City, NJ 08226</a></li>
+                        <li><a href="#">&#x1F4DE; (609) 555-0123</a></li>
+                        <li><a href="#">&#x2709;&#xFE0F; info@ocdental.com</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Office Hours</h4>
+                    <ul class="footer-hours">
+                        <li><span>Monday - Friday</span><span>8am - 6pm</span></li>
+                        <li><span>Saturday</span><span>9am - 3pm</span></li>
+                        <li><span>Sunday</span><span>Closed</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ocean City Dental Center. All rights reserved. | <a href="#" style="color:#94a3b8;">Privacy Policy</a> | <a href="#" style="color:#94a3b8;">Accessibility</a></p>
+                <div class="footer-social">
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="Instagram">ig</a>
+                    <a href="#" title="Google">G</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Reveal Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+            reveals.forEach(function(el) { observer.observe(el); });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laricks Real Estate | Sea Isle City, NJ | COMPASS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #0f172a;
+  --navy-light: #1e293b;
+  --navy-mid: #334155;
+  --gold: #c9a84c;
+  --gold-light: #d4b96a;
+  --gold-dark: #b8943f;
+  --white: #ffffff;
+  --off-white: #f8fafc;
+  --gray: #94a3b8;
+  --gray-light: #cbd5e1;
+  --gray-dark: #64748b;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--navy);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Preview Banner ── */
+.preview-banner {
+  background: var(--gold);
+  color: var(--navy);
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 1001;
+}
+
+/* ── Navigation ── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 0 40px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s ease;
+  background: transparent;
+}
+
+.navbar.scrolled {
+  background: rgba(15, 23, 42, 0.97);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+  height: 70px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+}
+
+.nav-brand-text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 1px;
+}
+
+.compass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.compass-badge svg { width: 12px; height: 12px; fill: var(--white); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: var(--gold) !important;
+  color: var(--navy) !important;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px;
+  transition: all 0.3s !important;
+}
+
+.nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+.nav-cta::after { display: none !important; }
+
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.mobile-toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(15,23,42,0.85) 0%, rgba(15,23,42,0.5) 50%, rgba(15,23,42,0.7) 100%),
+    linear-gradient(180deg,
+      #1a3a5c 0%,
+      #2a6090 20%,
+      #5aafe0 40%,
+      #e8d5a0 55%,
+      #f0e0b8 60%,
+      #c4a670 65%,
+      #8b7355 70%,
+      #4a6741 80%,
+      #2d4a2d 100%
+    );
+  background-size: cover;
+}
+
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 24px;
+  padding-top: 80px;
+}
+
+.hero-compass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  backdrop-filter: blur(10px);
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 7vw, 80px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 8px;
+  letter-spacing: -1px;
+}
+
+.hero-gold { color: var(--gold); }
+
+.hero-tagline {
+  font-size: clamp(16px, 2.5vw, 22px);
+  color: rgba(255,255,255,0.8);
+  font-weight: 300;
+  margin-bottom: 48px;
+  letter-spacing: 1px;
+}
+
+.hero-divider {
+  width: 60px;
+  height: 3px;
+  background: var(--gold);
+  margin: 0 auto 32px;
+  border-radius: 2px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 36px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(201,168,76,0.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid rgba(255,255,255,0.4);
+}
+
+.btn-outline:hover {
+  border-color: var(--white);
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.5);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: float 3s ease-in-out infinite;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+/* ── Search Bar ── */
+.search-section {
+  position: relative;
+  z-index: 10;
+  margin-top: -60px;
+  padding: 0 24px;
+  margin-bottom: 80px;
+}
+
+.search-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(15,23,42,0.15), 0 4px 20px rgba(15,23,42,0.08);
+  padding: 32px;
+}
+
+.search-toggle {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  background: var(--off-white);
+  border-radius: 8px;
+  padding: 4px;
+  width: fit-content;
+}
+
+.search-toggle button {
+  padding: 10px 28px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: transparent;
+  color: var(--gray-dark);
+}
+
+.search-toggle button.active {
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(15,23,42,0.25);
+}
+
+.search-fields {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.search-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-dark);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.search-field select,
+.search-field input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: var(--font-body);
+  color: var(--navy);
+  background: var(--white);
+  transition: border-color 0.3s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.search-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.search-field select:focus,
+.search-field input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.search-btn {
+  padding: 14px 32px;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(201,168,76,0.4);
+}
+
+.search-btn svg { width: 18px; height: 18px; }
+
+/* ── Sections ── */
+section { padding: 100px 24px; }
+
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  font-size: 17px;
+  color: var(--gray-dark);
+  line-height: 1.7;
+}
+
+/* ── Featured Properties ── */
+.properties-section { background: var(--off-white); }
+
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.property-card {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(15,23,42,0.06);
+  transition: all 0.4s ease;
+}
+
+.property-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(15,23,42,0.12);
+}
+
+.property-image {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+}
+
+.property-image-bg {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+}
+
+.property-card:hover .property-image-bg { transform: scale(1.05); }
+
+.property-image-bg.beach {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 40%, #f5e6ca 50%, #e8d5a0 60%, #87ceeb 100%);
+}
+
+.property-image-bg.ocean {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 30%, #f093fb 60%, #fda085 100%);
+}
+
+.property-image-bg.sunset {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 40%, #f8b500 60%, #4facfe 100%);
+}
+
+.property-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--navy);
+  color: var(--white);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.property-badge.rental {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.property-favorite {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+}
+
+.property-favorite:hover { background: var(--white); transform: scale(1.1); }
+.property-favorite svg { width: 18px; height: 18px; stroke: var(--navy); fill: none; stroke-width: 2; }
+
+.property-info { padding: 24px; }
+
+.property-price {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.property-price span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--gray-dark);
+}
+
+.property-address {
+  font-size: 15px;
+  color: var(--gray-dark);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.property-address svg { width: 14px; height: 14px; stroke: var(--gold); fill: none; stroke-width: 2; }
+
+.property-details {
+  display: flex;
+  gap: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.property-detail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--gray-dark);
+}
+
+.property-detail svg { width: 16px; height: 16px; stroke: var(--navy-mid); fill: none; stroke-width: 2; }
+.property-detail strong { color: var(--navy); }
+
+/* ── Rentals Section ── */
+.rentals-section { background: var(--navy); color: var(--white); position: relative; overflow: hidden; }
+
+.rentals-section::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+}
+
+.rentals-section .section-title { color: var(--white); }
+.rentals-section .section-subtitle { color: var(--gray); }
+
+.rentals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.rental-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 36px 28px;
+  text-align: center;
+  transition: all 0.4s;
+}
+
+.rental-card:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(201,168,76,0.3);
+  transform: translateY(-4px);
+}
+
+.rental-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: rgba(201,168,76,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.rental-icon svg { width: 28px; height: 28px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+
+.rental-card h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: var(--white);
+}
+
+.rental-card p {
+  font-size: 15px;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+/* ── Stats ── */
+.stats-section {
+  background: var(--white);
+  padding: 80px 24px;
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.stat-item {}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.stat-number span { color: var(--gold); }
+
+.stat-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-dark);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ── About ── */
+.about-section { background: var(--off-white); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.about-image {
+  height: 500px;
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(15,23,42,0.3) 0%, transparent 50%),
+    linear-gradient(180deg,
+      #87ceeb 0%,
+      #4facfe 25%,
+      #d4a76a 50%,
+      #c4956a 55%,
+      #8b7355 60%,
+      #6b8f6b 70%,
+      #4a7a4a 100%
+    );
+  position: relative;
+  overflow: hidden;
+}
+
+.about-image::after {
+  content: 'Sea Isle City, NJ';
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  background: rgba(15,23,42,0.6);
+  padding: 8px 16px;
+  border-radius: 6px;
+  backdrop-filter: blur(10px);
+}
+
+.about-content .section-label { text-align: left; }
+.about-content .section-title { text-align: left; font-size: clamp(28px, 3.5vw, 38px); }
+
+.about-text {
+  font-size: 16px;
+  color: var(--gray-dark);
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.about-features {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.about-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.about-features li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ── Contact ── */
+.contact-section { background: var(--white); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.contact-info { padding-top: 16px; }
+
+.contact-info h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.contact-info > p {
+  font-size: 16px;
+  color: var(--gray-dark);
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+.contact-item {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.contact-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--off-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 2; }
+
+.contact-item-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gray-dark);
+  margin-bottom: 2px;
+}
+
+.contact-item-value {
+  font-size: 16px;
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.contact-form {
+  background: var(--off-white);
+  border-radius: 20px;
+  padding: 40px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-group { margin-bottom: 16px; }
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: var(--font-body);
+  color: var(--navy);
+  background: var(--white);
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.form-group textarea { resize: vertical; min-height: 120px; }
+
+.form-submit {
+  width: 100%;
+  padding: 16px;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: 0.5px;
+}
+
+.form-submit:hover {
+  background: var(--navy-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(15,23,42,0.25);
+}
+
+/* ── Footer ── */
+.footer {
+  background: var(--navy);
+  color: var(--white);
+  padding: 80px 24px 32px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  max-width: 1200px;
+  margin: 0 auto 60px;
+}
+
+.footer-brand .nav-brand-text {
+  font-size: 24px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.footer-brand .compass-badge { margin-top: 8px; margin-bottom: 16px; }
+
+.footer-brand p {
+  font-size: 15px;
+  color: var(--gray);
+  line-height: 1.7;
+  max-width: 320px;
+}
+
+.footer-col h4 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+
+.footer-col ul { list-style: none; }
+
+.footer-col li { margin-bottom: 10px; }
+
+.footer-col a {
+  color: var(--gray);
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover { color: var(--gold); }
+
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.social-link:hover {
+  background: var(--gold);
+  transform: translateY(-2px);
+}
+
+.social-link svg { width: 18px; height: 18px; fill: var(--white); }
+.social-link:hover svg { fill: var(--navy); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom p {
+  font-size: 14px;
+  color: var(--gray-dark);
+}
+
+.footer-legal {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-legal a {
+  font-size: 14px;
+  color: var(--gray-dark);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-legal a:hover { color: var(--gray); }
+
+/* ── Animations ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in-delay-1 { transition-delay: 0.1s; }
+.fade-in-delay-2 { transition-delay: 0.2s; }
+.fade-in-delay-3 { transition-delay: 0.3s; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .search-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .properties-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .about-grid { gap: 48px; }
+}
+
+@media (max-width: 768px) {
+  .navbar { padding: 0 20px; }
+
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--navy);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    z-index: 999;
+  }
+
+  .nav-links.open { display: flex; }
+  .nav-links a { font-size: 20px; }
+  .mobile-toggle { display: flex; z-index: 1001; }
+
+  .search-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .search-btn { width: 100%; justify-content: center; }
+
+  .properties-grid { grid-template-columns: 1fr; max-width: 500px; }
+  .rentals-grid { grid-template-columns: 1fr; max-width: 400px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-image { height: 300px; }
+  .about-features { grid-template-columns: 1fr; }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .btn { width: 100%; max-width: 280px; justify-content: center; }
+
+  section { padding: 60px 20px; }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 36px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .search-container { padding: 20px; }
+  .contact-form { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Preview Banner -->
+<div class="preview-banner">
+  Preview mockup &mdash; designed for Laricks Real Estate by Jaime Buelta
+</div>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-brand">
+    <span class="nav-brand-text">Laricks</span>
+    <span class="compass-badge">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Compass
+    </span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#properties">Properties</a></li>
+    <li><a href="#rentals">Rentals</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-compass-badge">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      A Compass Affiliate
+    </div>
+    <h1>Laricks<br><span class="hero-gold">Real Estate</span></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">Sea Isle City's Premier Real Estate Since 1946</p>
+    <div class="hero-buttons">
+      <a href="#search" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Search Rentals
+      </a>
+      <a href="#properties" class="btn btn-outline">
+        Browse Properties
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Search -->
+<div class="search-section" id="search">
+  <div class="search-container fade-in">
+    <div class="search-toggle">
+      <button class="active" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Buy</button>
+      <button onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Rent</button>
+    </div>
+    <div class="search-fields">
+      <div class="search-field">
+        <label>Location</label>
+        <input type="text" placeholder="Sea Isle City, NJ" value="Sea Isle City, NJ">
+      </div>
+      <div class="search-field">
+        <label>Bedrooms</label>
+        <select>
+          <option>Any</option>
+          <option>1+</option>
+          <option>2+</option>
+          <option>3+</option>
+          <option>4+</option>
+          <option>5+</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>Price Range</label>
+        <select>
+          <option>Any Price</option>
+          <option>$200k - $500k</option>
+          <option>$500k - $750k</option>
+          <option>$750k - $1M</option>
+          <option>$1M - $2M</option>
+          <option>$2M+</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>Property Type</label>
+        <select>
+          <option>All Types</option>
+          <option>Single Family</option>
+          <option>Condo</option>
+          <option>Townhouse</option>
+          <option>Multi-Family</option>
+        </select>
+      </div>
+      <button class="search-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Search
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Featured Properties -->
+<section class="properties-section" id="properties">
+  <div class="section-header fade-in">
+    <span class="section-label">Featured Listings</span>
+    <h2 class="section-title">Exceptional Properties in Sea Isle City</h2>
+    <p class="section-subtitle">From oceanfront retreats to charming beach cottages, discover your perfect shore home.</p>
+  </div>
+  <div class="properties-grid">
+
+    <div class="property-card fade-in fade-in-delay-1">
+      <div class="property-image">
+        <div class="property-image-bg beach"></div>
+        <span class="property-badge">For Sale</span>
+        <button class="property-favorite" aria-label="Save">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="property-info">
+        <div class="property-price">$1,895,000</div>
+        <div class="property-address">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          123 Ocean Drive, Sea Isle City
+        </div>
+        <div class="property-details">
+          <div class="property-detail">
+            <svg viewBox="0 0 24 24"><path d="M3 7v11a2 2 0 002 2h14a2 2 0 002-2V7"/><path d="M21 7H3l2-4h14l2 4z"/><path d="M12 4v3"/></svg>
+            <strong>5</strong> Beds
+          </div>
+          <div class="property-detail">
+            <svg viewBox="0 0 24 24"><path d="M4 12h16a1 1 0 011 1v3a3 3 0 01-3 3H6a3 3 0 01-3-3v-3a1 1 0 011-1z"/><path d="M6 12V5a2 2 0 012-2h1a2 2 0 012 2v7"/></svg>
+            <strong>4</strong> Baths
+          </div>
+          <div class="property-detail">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/><path d="M12 3v18"/></svg>
+            <strong>3,200</strong> sqft
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="property-card fade-in fade-in-delay-2">
+      <div class="property-image">
+        <div class="property-image-bg ocean"></div>
+        <span class="property-badge">For Sale</span>
+        <button class="property-favorite" aria-label="Save">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="property-info">
+        <div class="property-price">$975,000</div>
+        <div class="property-address">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          456 Landis Avenue, Sea Isle City
+        </div>
+        <div class="property-details">
+          <div class="property-detail">
+            <svg viewBox="0 0 24 24"><path d="M3 7v11a2 2 0 002 2h14a2 2 0 002-2V7"/><path d="M21 7H3l2-4h14l2 4z"/><path d="M12 4v3"/></svg>
+            <strong>4</strong> Beds
+          </div>
+          <div class="property-detail">
+            <svg viewBox="0 0 24 24"><path d="M4 12h16a1 1 0 011 1v3a3 3 0 01-3 3H6a3 3 0 01-3-3v-3a1 1 0 011-1z"/><path d="M6 12V5a2 2 0 012-2h1a2 2 0 012 2v7"/></svg>
+            <strong>3</strong> Baths
+          </div>
+          <div class="property-detail">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/><path d="M12 3v18"/></svg>
+            <strong>2,400</strong> sqft
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="property-card fade-in fade-in-delay-3">
+      <div class="property-image">
+        <div class="property-image-bg sunset"></div>
+        <span class="property-badge rental">Rental</span>
+        <button class="property-favorite" aria-label="Save">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="property-info">
+        <div class="property-price">$4,500 <span>/ week</span></div>
+        <div class="property-address">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          789 Pleasure Avenue, Sea Isle City
+        </div>
+        <div class="property-details">
+          <div class="property-detail">
+            <svg viewBox="0 0 24 24"><path d="M3 7v11a2 2 0 002 2h14a2 2 0 002-2V7"/><path d="M21 7H3l2-4h14l2 4z"/><path d="M12 4v3"/></svg>
+            <strong>3</strong> Beds
+          </div>
+          <div class="property-detail">
+            <svg viewBox="0 0 24 24"><path d="M4 12h16a1 1 0 011 1v3a3 3 0 01-3 3H6a3 3 0 01-3-3v-3a1 1 0 011-1z"/><path d="M6 12V5a2 2 0 012-2h1a2 2 0 012 2v7"/></svg>
+            <strong>2</strong> Baths
+          </div>
+          <div class="property-detail">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/><path d="M12 3v18"/></svg>
+            <strong>1,800</strong> sqft
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Vacation Rentals -->
+<section class="rentals-section" id="rentals">
+  <div class="section-header fade-in">
+    <span class="section-label">Vacation Rentals</span>
+    <h2 class="section-title">Your Perfect Shore Getaway</h2>
+    <p class="section-subtitle">Browse over 200 vacation rentals in Sea Isle City. From beachfront condos to luxury homes, find your ideal summer escape.</p>
+  </div>
+  <div class="rentals-grid">
+    <div class="rental-card fade-in fade-in-delay-1">
+      <div class="rental-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3>Beachfront Homes</h3>
+      <p>Wake up to ocean views in our premium beachfront properties, steps from the sand.</p>
+    </div>
+    <div class="rental-card fade-in fade-in-delay-2">
+      <div class="rental-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/><circle cx="12" cy="15" r="2"/></svg>
+      </div>
+      <h3>Family Retreats</h3>
+      <p>Spacious homes with all the amenities for an unforgettable family vacation at the shore.</p>
+    </div>
+    <div class="rental-card fade-in fade-in-delay-3">
+      <div class="rental-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <h3>Group Getaways</h3>
+      <p>Large properties perfect for reunions, celebrations, and making memories together.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item fade-in">
+      <div class="stat-number">75<span>+</span></div>
+      <div class="stat-label">Years of Service</div>
+    </div>
+    <div class="stat-item fade-in fade-in-delay-1">
+      <div class="stat-number">500<span>+</span></div>
+      <div class="stat-label">Properties Sold</div>
+    </div>
+    <div class="stat-item fade-in fade-in-delay-2">
+      <div class="stat-number">200<span>+</span></div>
+      <div class="stat-label">Vacation Rentals</div>
+    </div>
+    <div class="stat-item fade-in fade-in-delay-3">
+      <div class="stat-number">100<span>%</span></div>
+      <div class="stat-label">Dedicated to SIC</div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-image fade-in"></div>
+    <div class="about-content">
+      <span class="section-label fade-in">Our Heritage</span>
+      <h2 class="section-title fade-in">A Legacy Built on Trust Since 1946</h2>
+      <p class="about-text fade-in">
+        For over seven decades, Laricks Real Estate has been the trusted name in Sea Isle City real estate. Founded in 1946 when the Jersey Shore was just beginning to blossom as a premier vacation destination, we've guided generations of families to their perfect beach home.
+      </p>
+      <p class="about-text fade-in">
+        Now proudly affiliated with COMPASS, we combine our deep local expertise with cutting-edge technology and a nationwide network to deliver an unmatched real estate experience. Whether you're searching for your dream oceanfront property or the ideal summer rental, Laricks is your home at the shore.
+      </p>
+      <ul class="about-features fade-in">
+        <li>Deep local market expertise</li>
+        <li>COMPASS technology platform</li>
+        <li>Personalized concierge service</li>
+        <li>Vacation rental management</li>
+        <li>Investment property guidance</li>
+        <li>Nationwide referral network</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary fade-in">
+        Connect With Us
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact-section" id="contact">
+  <div class="section-header fade-in">
+    <span class="section-label">Get in Touch</span>
+    <h2 class="section-title">Let's Find Your Perfect Property</h2>
+    <p class="section-subtitle">Whether buying, selling, or renting, our team is ready to help you navigate the Sea Isle City market.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info fade-in">
+      <h3>Laricks Real Estate</h3>
+      <p>Your trusted partner in Sea Isle City real estate since 1946. Stop by our office or reach out anytime.</p>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Office</div>
+          <div class="contact-item-value">4600 Landis Avenue<br>Sea Isle City, NJ 08243</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Phone</div>
+          <div class="contact-item-value">(609) 263-2200</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value">info@laricksrealestate.com</div>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <form class="contact-form fade-in" onsubmit="event.preventDefault()">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Smith">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="(555) 123-4567">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>I'm Interested In</label>
+        <select>
+          <option>Buying a Property</option>
+          <option>Selling a Property</option>
+          <option>Vacation Rental</option>
+          <option>Property Management</option>
+          <option>General Inquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your ideal Sea Isle City property..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-brand-text">Laricks Real Estate</span>
+      <span class="compass-badge">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Compass
+      </span>
+      <p>Sea Isle City's most trusted real estate agency. Serving families and investors since 1946 with integrity, expertise, and a passion for the shore.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Properties</h4>
+      <ul>
+        <li><a href="#">Homes for Sale</a></li>
+        <li><a href="#">Condos</a></li>
+        <li><a href="#">New Construction</a></li>
+        <li><a href="#">Recently Sold</a></li>
+        <li><a href="#">Market Reports</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Rentals</h4>
+      <ul>
+        <li><a href="#">Summer Rentals</a></li>
+        <li><a href="#">Off-Season</a></li>
+        <li><a href="#">Beachfront</a></li>
+        <li><a href="#">Pet Friendly</a></li>
+        <li><a href="#">Group Homes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Testimonials</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Laricks Real Estate. All rights reserved. A COMPASS affiliate.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Fair Housing</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+const banner = document.querySelector('.preview-banner');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+// Mobile menu toggle
+const mobileToggle = document.getElementById('mobileToggle');
+const navLinks = document.getElementById('navLinks');
+
+mobileToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  const spans = mobileToggle.querySelectorAll('span');
+  if (navLinks.classList.contains('open')) {
+    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+  } else {
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  }
+});
+
+// Close mobile menu on link click
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    const spans = mobileToggle.querySelectorAll('span');
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  });
+});
+
+// Fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Counter animation for stats
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const text = el.textContent;
+      const match = text.match(/(\d+)/);
+      if (match) {
+        const target = parseInt(match[1]);
+        const suffix = text.replace(match[1], '');
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 40));
+        const interval = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(interval);
+          }
+          el.innerHTML = current + suffix.replace('+', '<span>+</span>').replace('%', '<span>%</span>');
+        }, 30);
+      }
+      statObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.stat-number').forEach(el => statObserver.observe(el));
+</script>
+
+</body>
+</html>
